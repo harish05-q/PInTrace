@@ -1,0 +1,961 @@
+case,approach,profile,expected,prediction,top3,cited,valid,correct,latencyMs
+txn-1c80a3b1799d,Direct diagnosis,standard,auth,auth,"[""auth"", ""database"", ""gateway""]","[""1c80a3-02"", ""1c80a3-03""]","[""1c80a3-02""]",True,0.183
+txn-1c80a3b1799d,Conventional RAG,standard,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""1c80a3-02"", ""1c80a3-03""]","[""1c80a3-02""]",True,0.887
+txn-1c80a3b1799d,PInTrace,standard,auth,auth,"[""auth"", ""validation"", ""idempotency""]","[""1c80a3-02"", ""1c80a3-01""]","[""1c80a3-01"", ""1c80a3-02""]",True,0.902
+txn-1c80a3b1799d,Without verification,standard,auth,auth,"[""auth"", ""validation"", ""idempotency""]","[""1c80a3-02"", ""1c80a3-03""]","[""1c80a3-02""]",True,0.847
+txn-493c09de8895,Conventional RAG,noisy,auth,auth,"[""auth"", ""gateway"", ""idempotency""]","[""493c09-04"", ""493c09-05""]","[""493c09-04""]",True,0.943
+txn-493c09de8895,PInTrace,noisy,auth,auth,"[""auth"", ""signature"", ""validation""]","[""493c09-04"", ""493c09-03""]","[""493c09-03"", ""493c09-04""]",True,0.896
+txn-493c09de8895,Without verification,noisy,auth,auth,"[""auth"", ""signature"", ""validation""]","[""493c09-04"", ""493c09-05""]","[""493c09-04""]",True,0.863
+txn-493c09de8895,Direct diagnosis,noisy,auth,auth,"[""auth"", ""gateway"", ""signature""]","[""493c09-04"", ""493c09-05""]","[""493c09-04""]",True,0.178
+txn-85206895cea8,PInTrace,incomplete,auth,,"[""auth"", ""idempotency"", ""signature""]",[],[],False,0.747
+txn-85206895cea8,Without verification,incomplete,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""852068-02""]",[],True,0.742
+txn-85206895cea8,Direct diagnosis,incomplete,auth,auth,"[""auth"", ""database"", ""gateway""]","[""852068-02""]",[],True,0.1
+txn-85206895cea8,Conventional RAG,incomplete,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""852068-02""]",[],True,0.698
+txn-6aed4599a084,Without verification,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""6aed45-02"", ""6aed45-03""]","[""6aed45-02""]",True,0.792
+txn-6aed4599a084,Direct diagnosis,transient,auth,auth,"[""auth"", ""signature"", ""database""]","[""6aed45-02"", ""6aed45-03""]","[""6aed45-02""]",True,0.136
+txn-6aed4599a084,Conventional RAG,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""6aed45-02"", ""6aed45-03""]","[""6aed45-02""]",True,0.779
+txn-6aed4599a084,PInTrace,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""6aed45-02"", ""6aed45-01""]","[""6aed45-01"", ""6aed45-02""]",True,0.943
+txn-138de3658966,Direct diagnosis,standard,auth,auth,"[""auth"", ""signature"", ""database""]","[""138de3-02"", ""138de3-03""]","[""138de3-02""]",True,0.13
+txn-138de3658966,Conventional RAG,standard,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""138de3-02"", ""138de3-03""]","[""138de3-02""]",True,0.786
+txn-138de3658966,PInTrace,standard,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""138de3-02"", ""138de3-01""]","[""138de3-01"", ""138de3-02""]",True,0.83
+txn-138de3658966,Without verification,standard,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""138de3-02"", ""138de3-03""]","[""138de3-02""]",True,0.785
+txn-10015a1298a1,Conventional RAG,noisy,auth,auth,"[""auth"", ""gateway"", ""idempotency""]","[""10015a-04"", ""10015a-05""]","[""10015a-04""]",True,0.892
+txn-10015a1298a1,PInTrace,noisy,auth,auth,"[""auth"", ""signature"", ""validation""]","[""10015a-04"", ""10015a-03""]","[""10015a-03"", ""10015a-04""]",True,0.885
+txn-10015a1298a1,Without verification,noisy,auth,auth,"[""auth"", ""signature"", ""validation""]","[""10015a-04"", ""10015a-05""]","[""10015a-04""]",True,0.845
+txn-10015a1298a1,Direct diagnosis,noisy,auth,auth,"[""auth"", ""gateway"", ""signature""]","[""10015a-04"", ""10015a-05""]","[""10015a-04""]",True,0.175
+txn-50c18c541241,PInTrace,incomplete,auth,,"[""auth"", ""idempotency"", ""signature""]",[],[],False,0.762
+txn-50c18c541241,Without verification,incomplete,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""50c18c-02""]",[],True,0.71
+txn-50c18c541241,Direct diagnosis,incomplete,auth,auth,"[""auth"", ""database"", ""gateway""]","[""50c18c-02""]",[],True,0.098
+txn-50c18c541241,Conventional RAG,incomplete,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""50c18c-02""]",[],True,0.693
+txn-5826111f4efd,Without verification,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""582611-02"", ""582611-03""]","[""582611-02""]",True,0.81
+txn-5826111f4efd,Direct diagnosis,transient,auth,auth,"[""auth"", ""signature"", ""database""]","[""582611-02"", ""582611-03""]","[""582611-02""]",True,0.128
+txn-5826111f4efd,Conventional RAG,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""582611-02"", ""582611-03""]","[""582611-02""]",True,0.77
+txn-5826111f4efd,PInTrace,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""582611-02"", ""582611-01""]","[""582611-01"", ""582611-02""]",True,0.822
+txn-db0e7f5e8e61,Direct diagnosis,standard,auth,auth,"[""auth"", ""signature"", ""database""]","[""db0e7f-02"", ""db0e7f-03""]","[""db0e7f-02""]",True,0.125
+txn-db0e7f5e8e61,Conventional RAG,standard,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""db0e7f-02"", ""db0e7f-03""]","[""db0e7f-02""]",True,0.782
+txn-db0e7f5e8e61,PInTrace,standard,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""db0e7f-02"", ""db0e7f-01""]","[""db0e7f-01"", ""db0e7f-02""]",True,0.82
+txn-db0e7f5e8e61,Without verification,standard,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""db0e7f-02"", ""db0e7f-03""]","[""db0e7f-02""]",True,0.782
+txn-d6a73e572e0f,Conventional RAG,noisy,auth,auth,"[""auth"", ""gateway"", ""idempotency""]","[""d6a73e-04"", ""d6a73e-05""]","[""d6a73e-04""]",True,0.918
+txn-d6a73e572e0f,PInTrace,noisy,auth,auth,"[""auth"", ""validation"", ""idempotency""]","[""d6a73e-04"", ""d6a73e-03""]","[""d6a73e-03"", ""d6a73e-04""]",True,0.904
+txn-d6a73e572e0f,Without verification,noisy,auth,auth,"[""auth"", ""validation"", ""idempotency""]","[""d6a73e-04"", ""d6a73e-05""]","[""d6a73e-04""]",True,0.887
+txn-d6a73e572e0f,Direct diagnosis,noisy,auth,gateway,"[""gateway"", ""auth"", ""database""]","[""d6a73e-01""]",[],False,0.18
+txn-44b0fa7576c5,PInTrace,incomplete,auth,,"[""auth"", ""idempotency"", ""signature""]",[],[],False,0.761
+txn-44b0fa7576c5,Without verification,incomplete,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""44b0fa-02""]",[],True,0.716
+txn-44b0fa7576c5,Direct diagnosis,incomplete,auth,auth,"[""auth"", ""database"", ""gateway""]","[""44b0fa-02""]",[],True,0.099
+txn-44b0fa7576c5,Conventional RAG,incomplete,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""44b0fa-02""]",[],True,0.714
+txn-da6b9dfcfbd4,Without verification,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""da6b9d-02"", ""da6b9d-03""]","[""da6b9d-02""]",True,0.797
+txn-da6b9dfcfbd4,Direct diagnosis,transient,auth,auth,"[""auth"", ""signature"", ""database""]","[""da6b9d-02"", ""da6b9d-03""]","[""da6b9d-02""]",True,0.125
+txn-da6b9dfcfbd4,Conventional RAG,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""da6b9d-02"", ""da6b9d-03""]","[""da6b9d-02""]",True,0.772
+txn-da6b9dfcfbd4,PInTrace,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""da6b9d-02"", ""da6b9d-01""]","[""da6b9d-01"", ""da6b9d-02""]",True,0.822
+txn-fabfe9e4817a,Direct diagnosis,standard,auth,auth,"[""auth"", ""database"", ""gateway""]","[""fabfe9-02"", ""fabfe9-03""]","[""fabfe9-02""]",True,0.133
+txn-fabfe9e4817a,Conventional RAG,standard,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""fabfe9-02"", ""fabfe9-03""]","[""fabfe9-02""]",True,0.792
+txn-fabfe9e4817a,PInTrace,standard,auth,auth,"[""auth"", ""validation"", ""idempotency""]","[""fabfe9-02"", ""fabfe9-01""]","[""fabfe9-01"", ""fabfe9-02""]",True,0.847
+txn-fabfe9e4817a,Without verification,standard,auth,auth,"[""auth"", ""validation"", ""idempotency""]","[""fabfe9-02"", ""fabfe9-03""]","[""fabfe9-02""]",True,0.804
+txn-fce517208331,Conventional RAG,noisy,auth,auth,"[""auth"", ""gateway"", ""idempotency""]","[""fce517-04"", ""fce517-05""]","[""fce517-04""]",True,0.913
+txn-fce517208331,PInTrace,noisy,auth,auth,"[""auth"", ""signature"", ""validation""]","[""fce517-04"", ""fce517-03""]","[""fce517-03"", ""fce517-04""]",True,0.888
+txn-fce517208331,Without verification,noisy,auth,auth,"[""auth"", ""signature"", ""validation""]","[""fce517-04"", ""fce517-05""]","[""fce517-04""]",True,0.855
+txn-fce517208331,Direct diagnosis,noisy,auth,auth,"[""auth"", ""gateway"", ""signature""]","[""fce517-04"", ""fce517-05""]","[""fce517-04""]",True,0.176
+txn-d92bf7467ac9,PInTrace,incomplete,auth,,"[""auth"", ""idempotency"", ""signature""]",[],[],False,0.824
+txn-d92bf7467ac9,Without verification,incomplete,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""d92bf7-02""]",[],True,0.737
+txn-d92bf7467ac9,Direct diagnosis,incomplete,auth,auth,"[""auth"", ""database"", ""gateway""]","[""d92bf7-02""]",[],True,0.104
+txn-d92bf7467ac9,Conventional RAG,incomplete,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""d92bf7-02""]",[],True,0.703
+txn-5e250ae59635,Without verification,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""5e250a-02"", ""5e250a-03""]","[""5e250a-02""]",True,0.792
+txn-5e250ae59635,Direct diagnosis,transient,auth,auth,"[""auth"", ""signature"", ""database""]","[""5e250a-02"", ""5e250a-03""]","[""5e250a-02""]",True,0.127
+txn-5e250ae59635,Conventional RAG,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""5e250a-02"", ""5e250a-03""]","[""5e250a-02""]",True,0.782
+txn-5e250ae59635,PInTrace,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""5e250a-02"", ""5e250a-01""]","[""5e250a-01"", ""5e250a-02""]",True,0.824
+txn-327894ac807a,Direct diagnosis,standard,auth,auth,"[""auth"", ""database"", ""gateway""]","[""327894-02"", ""327894-03""]","[""327894-02""]",True,0.723
+txn-327894ac807a,Conventional RAG,standard,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""327894-02"", ""327894-03""]","[""327894-02""]",True,0.837
+txn-327894ac807a,PInTrace,standard,auth,auth,"[""auth"", ""validation"", ""idempotency""]","[""327894-02"", ""327894-01""]","[""327894-01"", ""327894-02""]",True,0.854
+txn-327894ac807a,Without verification,standard,auth,auth,"[""auth"", ""validation"", ""idempotency""]","[""327894-02"", ""327894-03""]","[""327894-02""]",True,0.81
+txn-15a839643825,Conventional RAG,noisy,auth,auth,"[""auth"", ""gateway"", ""idempotency""]","[""15a839-04"", ""15a839-05""]","[""15a839-04""]",True,0.907
+txn-15a839643825,PInTrace,noisy,auth,auth,"[""auth"", ""signature"", ""validation""]","[""15a839-04"", ""15a839-03""]","[""15a839-03"", ""15a839-04""]",True,0.886
+txn-15a839643825,Without verification,noisy,auth,auth,"[""auth"", ""signature"", ""validation""]","[""15a839-04"", ""15a839-05""]","[""15a839-04""]",True,0.835
+txn-15a839643825,Direct diagnosis,noisy,auth,auth,"[""auth"", ""gateway"", ""signature""]","[""15a839-04"", ""15a839-05""]","[""15a839-04""]",True,0.173
+txn-488e4ecc6c7f,PInTrace,incomplete,auth,,"[""auth"", ""idempotency"", ""signature""]",[],[],False,0.747
+txn-488e4ecc6c7f,Without verification,incomplete,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""488e4e-02""]",[],True,0.714
+txn-488e4ecc6c7f,Direct diagnosis,incomplete,auth,auth,"[""auth"", ""database"", ""gateway""]","[""488e4e-02""]",[],True,0.098
+txn-488e4ecc6c7f,Conventional RAG,incomplete,auth,auth,"[""auth"", ""idempotency"", ""signature""]","[""488e4e-02""]",[],True,0.71
+txn-2e847e96ba87,Without verification,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""2e847e-02"", ""2e847e-03""]","[""2e847e-02""]",True,0.792
+txn-2e847e96ba87,Direct diagnosis,transient,auth,auth,"[""auth"", ""signature"", ""database""]","[""2e847e-02"", ""2e847e-03""]","[""2e847e-02""]",True,0.122
+txn-2e847e96ba87,Conventional RAG,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""2e847e-02"", ""2e847e-03""]","[""2e847e-02""]",True,0.778
+txn-2e847e96ba87,PInTrace,transient,auth,auth,"[""auth"", ""signature"", ""idempotency""]","[""2e847e-02"", ""2e847e-01""]","[""2e847e-01"", ""2e847e-02""]",True,0.813
+txn-9344ed90dafc,Direct diagnosis,standard,validation,validation,"[""validation"", ""auth"", ""database""]","[""9344ed-02""]","[""9344ed-02""]",True,0.129
+txn-9344ed90dafc,Conventional RAG,standard,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""9344ed-02""]","[""9344ed-02""]",True,0.785
+txn-9344ed90dafc,PInTrace,standard,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""9344ed-02"", ""9344ed-01""]","[""9344ed-01"", ""9344ed-02""]",True,0.831
+txn-9344ed90dafc,Without verification,standard,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""9344ed-02""]","[""9344ed-02""]",True,0.788
+txn-71b971f4a4e4,Conventional RAG,noisy,validation,validation,"[""validation"", ""gateway"", ""auth""]","[""71b971-04""]","[""71b971-04""]",True,0.909
+txn-71b971f4a4e4,PInTrace,noisy,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""71b971-04"", ""71b971-03""]","[""71b971-03"", ""71b971-04""]",True,0.874
+txn-71b971f4a4e4,Without verification,noisy,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""71b971-04""]","[""71b971-04""]",True,0.844
+txn-71b971f4a4e4,Direct diagnosis,noisy,validation,validation,"[""validation"", ""gateway"", ""auth""]","[""71b971-04""]","[""71b971-04""]",True,0.174
+txn-1ff679e58218,PInTrace,incomplete,validation,,"[""auth"", ""idempotency"", ""signature""]",[],[],False,0.741
+txn-1ff679e58218,Without verification,incomplete,validation,auth,"[""auth"", ""idempotency"", ""signature""]","[""1ff679-02""]",[],False,0.71
+txn-1ff679e58218,Direct diagnosis,incomplete,validation,auth,"[""auth"", ""database"", ""gateway""]","[""1ff679-02""]",[],False,0.104
+txn-1ff679e58218,Conventional RAG,incomplete,validation,auth,"[""auth"", ""idempotency"", ""signature""]","[""1ff679-02""]",[],False,0.692
+txn-49f16a2ca9a3,Without verification,transient,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""49f16a-02""]","[""49f16a-02""]",True,0.783
+txn-49f16a2ca9a3,Direct diagnosis,transient,validation,validation,"[""validation"", ""auth"", ""database""]","[""49f16a-02""]","[""49f16a-02""]",True,0.122
+txn-49f16a2ca9a3,Conventional RAG,transient,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""49f16a-02""]","[""49f16a-02""]",True,0.776
+txn-49f16a2ca9a3,PInTrace,transient,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""49f16a-02"", ""49f16a-01""]","[""49f16a-01"", ""49f16a-02""]",True,0.82
+txn-4fde122088a5,Direct diagnosis,standard,validation,validation,"[""validation"", ""auth"", ""database""]","[""4fde12-02""]","[""4fde12-02""]",True,0.131
+txn-4fde122088a5,Conventional RAG,standard,validation,auth,"[""auth"", ""validation"", ""idempotency""]","[""4fde12-03""]",[],False,0.794
+txn-4fde122088a5,PInTrace,standard,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""4fde12-02"", ""4fde12-01""]","[""4fde12-01"", ""4fde12-02""]",True,0.835
+txn-4fde122088a5,Without verification,standard,validation,auth,"[""auth"", ""validation"", ""idempotency""]","[""4fde12-03""]",[],False,0.8
+txn-1db81325af10,Conventional RAG,noisy,validation,validation,"[""validation"", ""gateway"", ""auth""]","[""1db813-04""]","[""1db813-04""]",True,0.91
+txn-1db81325af10,PInTrace,noisy,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""1db813-04"", ""1db813-03""]","[""1db813-03"", ""1db813-04""]",True,0.879
+txn-1db81325af10,Without verification,noisy,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""1db813-04""]","[""1db813-04""]",True,0.859
+txn-1db81325af10,Direct diagnosis,noisy,validation,validation,"[""validation"", ""gateway"", ""auth""]","[""1db813-04""]","[""1db813-04""]",True,0.172
+txn-7763bdde03f1,PInTrace,incomplete,validation,,"[""auth"", ""idempotency"", ""signature""]",[],[],False,0.742
+txn-7763bdde03f1,Without verification,incomplete,validation,auth,"[""auth"", ""idempotency"", ""signature""]","[""7763bd-02""]",[],False,0.719
+txn-7763bdde03f1,Direct diagnosis,incomplete,validation,auth,"[""auth"", ""database"", ""gateway""]","[""7763bd-02""]",[],False,0.099
+txn-7763bdde03f1,Conventional RAG,incomplete,validation,auth,"[""auth"", ""idempotency"", ""signature""]","[""7763bd-02""]",[],False,0.705
+txn-098caf2a6a52,Without verification,transient,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""098caf-02""]","[""098caf-02""]",True,0.792
+txn-098caf2a6a52,Direct diagnosis,transient,validation,validation,"[""validation"", ""auth"", ""database""]","[""098caf-02""]","[""098caf-02""]",True,0.122
+txn-098caf2a6a52,Conventional RAG,transient,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""098caf-02""]","[""098caf-02""]",True,0.77
+txn-098caf2a6a52,PInTrace,transient,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""098caf-02"", ""098caf-01""]","[""098caf-01"", ""098caf-02""]",True,0.809
+txn-1e51e8e6a305,Direct diagnosis,standard,validation,validation,"[""validation"", ""auth"", ""database""]","[""1e51e8-02""]","[""1e51e8-02""]",True,0.13
+txn-1e51e8e6a305,Conventional RAG,standard,validation,auth,"[""auth"", ""validation"", ""idempotency""]","[""1e51e8-03""]",[],False,0.939
+txn-1e51e8e6a305,PInTrace,standard,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""1e51e8-02"", ""1e51e8-01""]","[""1e51e8-01"", ""1e51e8-02""]",True,0.965
+txn-1e51e8e6a305,Without verification,standard,validation,auth,"[""auth"", ""validation"", ""idempotency""]","[""1e51e8-03""]",[],False,0.855
+txn-822a52e17fd9,Conventional RAG,noisy,validation,gateway,"[""gateway"", ""auth"", ""validation""]","[""822a52-01""]",[],False,0.954
+txn-822a52e17fd9,PInTrace,noisy,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""822a52-04"", ""822a52-03""]","[""822a52-03"", ""822a52-04""]",True,0.914
+txn-822a52e17fd9,Without verification,noisy,validation,auth,"[""auth"", ""validation"", ""idempotency""]","[""822a52-05""]",[],False,0.874
+txn-822a52e17fd9,Direct diagnosis,noisy,validation,gateway,"[""gateway"", ""validation"", ""auth""]","[""822a52-01""]",[],False,0.179
+txn-c83e12cc16df,PInTrace,incomplete,validation,,"[""auth"", ""idempotency"", ""signature""]",[],[],False,0.779
+txn-c83e12cc16df,Without verification,incomplete,validation,auth,"[""auth"", ""idempotency"", ""signature""]","[""c83e12-02""]",[],False,0.721
+txn-c83e12cc16df,Direct diagnosis,incomplete,validation,auth,"[""auth"", ""database"", ""gateway""]","[""c83e12-02""]",[],False,0.104
+txn-c83e12cc16df,Conventional RAG,incomplete,validation,auth,"[""auth"", ""idempotency"", ""signature""]","[""c83e12-02""]",[],False,0.712
+txn-1f4947a1fca7,Without verification,transient,validation,auth,"[""auth"", ""validation"", ""idempotency""]","[""1f4947-03""]",[],False,0.817
+txn-1f4947a1fca7,Direct diagnosis,transient,validation,validation,"[""validation"", ""auth"", ""database""]","[""1f4947-02""]","[""1f4947-02""]",True,0.129
+txn-1f4947a1fca7,Conventional RAG,transient,validation,auth,"[""auth"", ""validation"", ""idempotency""]","[""1f4947-03""]",[],False,0.788
+txn-1f4947a1fca7,PInTrace,transient,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""1f4947-02"", ""1f4947-01""]","[""1f4947-01"", ""1f4947-02""]",True,0.838
+txn-9c51dc1729ca,Direct diagnosis,standard,validation,validation,"[""validation"", ""auth"", ""database""]","[""9c51dc-02""]","[""9c51dc-02""]",True,0.132
+txn-9c51dc1729ca,Conventional RAG,standard,validation,auth,"[""auth"", ""validation"", ""idempotency""]","[""9c51dc-03""]",[],False,0.795
+txn-9c51dc1729ca,PInTrace,standard,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""9c51dc-02"", ""9c51dc-01""]","[""9c51dc-01"", ""9c51dc-02""]",True,0.854
+txn-9c51dc1729ca,Without verification,standard,validation,auth,"[""auth"", ""validation"", ""idempotency""]","[""9c51dc-03""]",[],False,0.8
+txn-95b5736a9625,Conventional RAG,noisy,validation,validation,"[""validation"", ""gateway"", ""auth""]","[""95b573-04""]","[""95b573-04""]",True,0.907
+txn-95b5736a9625,PInTrace,noisy,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""95b573-04"", ""95b573-03""]","[""95b573-03"", ""95b573-04""]",True,0.87
+txn-95b5736a9625,Without verification,noisy,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""95b573-04""]","[""95b573-04""]",True,0.864
+txn-95b5736a9625,Direct diagnosis,noisy,validation,validation,"[""validation"", ""gateway"", ""auth""]","[""95b573-04""]","[""95b573-04""]",True,0.175
+txn-76985edcccc1,PInTrace,incomplete,validation,,"[""auth"", ""idempotency"", ""signature""]",[],[],False,0.753
+txn-76985edcccc1,Without verification,incomplete,validation,auth,"[""auth"", ""idempotency"", ""signature""]","[""76985e-02""]",[],False,0.724
+txn-76985edcccc1,Direct diagnosis,incomplete,validation,auth,"[""auth"", ""database"", ""gateway""]","[""76985e-02""]",[],False,0.097
+txn-76985edcccc1,Conventional RAG,incomplete,validation,auth,"[""auth"", ""idempotency"", ""signature""]","[""76985e-02""]",[],False,0.719
+txn-40b2cc92d33d,Without verification,transient,validation,auth,"[""auth"", ""validation"", ""idempotency""]","[""40b2cc-03""]",[],False,0.855
+txn-40b2cc92d33d,Direct diagnosis,transient,validation,validation,"[""validation"", ""auth"", ""database""]","[""40b2cc-02""]","[""40b2cc-02""]",True,0.128
+txn-40b2cc92d33d,Conventional RAG,transient,validation,auth,"[""auth"", ""validation"", ""idempotency""]","[""40b2cc-03""]",[],False,0.791
+txn-40b2cc92d33d,PInTrace,transient,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""40b2cc-02"", ""40b2cc-01""]","[""40b2cc-01"", ""40b2cc-02""]",True,0.824
+txn-300ad081a3d4,Direct diagnosis,standard,validation,validation,"[""validation"", ""auth"", ""database""]","[""300ad0-02""]","[""300ad0-02""]",True,0.127
+txn-300ad081a3d4,Conventional RAG,standard,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""300ad0-02""]","[""300ad0-02""]",True,0.785
+txn-300ad081a3d4,PInTrace,standard,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""300ad0-02"", ""300ad0-01""]","[""300ad0-01"", ""300ad0-02""]",True,0.818
+txn-300ad081a3d4,Without verification,standard,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""300ad0-02""]","[""300ad0-02""]",True,0.783
+txn-70002534c02d,Conventional RAG,noisy,validation,gateway,"[""gateway"", ""auth"", ""validation""]","[""700025-01""]",[],False,0.953
+txn-70002534c02d,PInTrace,noisy,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""700025-04"", ""700025-03""]","[""700025-03"", ""700025-04""]",True,0.891
+txn-70002534c02d,Without verification,noisy,validation,auth,"[""auth"", ""validation"", ""idempotency""]","[""700025-05""]",[],False,0.862
+txn-70002534c02d,Direct diagnosis,noisy,validation,gateway,"[""gateway"", ""validation"", ""auth""]","[""700025-01""]",[],False,0.179
+txn-64d94580711b,PInTrace,incomplete,validation,,"[""auth"", ""idempotency"", ""signature""]",[],[],False,0.737
+txn-64d94580711b,Without verification,incomplete,validation,auth,"[""auth"", ""idempotency"", ""signature""]","[""64d945-02""]",[],False,0.717
+txn-64d94580711b,Direct diagnosis,incomplete,validation,auth,"[""auth"", ""database"", ""gateway""]","[""64d945-02""]",[],False,0.097
+txn-64d94580711b,Conventional RAG,incomplete,validation,auth,"[""auth"", ""idempotency"", ""signature""]","[""64d945-02""]",[],False,0.692
+txn-d6f181854f8a,Without verification,transient,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""d6f181-02""]","[""d6f181-02""]",True,0.789
+txn-d6f181854f8a,Direct diagnosis,transient,validation,validation,"[""validation"", ""auth"", ""database""]","[""d6f181-02""]","[""d6f181-02""]",True,0.125
+txn-d6f181854f8a,Conventional RAG,transient,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""d6f181-02""]","[""d6f181-02""]",True,0.778
+txn-d6f181854f8a,PInTrace,transient,validation,validation,"[""validation"", ""auth"", ""idempotency""]","[""d6f181-02"", ""d6f181-01""]","[""d6f181-01"", ""d6f181-02""]",True,1.258
+txn-c4f7250c67f3,Direct diagnosis,standard,timeout,timeout,"[""timeout"", ""auth"", ""database""]","[""c4f725-03""]","[""c4f725-03""]",True,0.267
+txn-c4f7250c67f3,Conventional RAG,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""c4f725-03""]","[""c4f725-03""]",True,1.385
+txn-c4f7250c67f3,PInTrace,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""c4f725-03"", ""c4f725-02""]","[""c4f725-02"", ""c4f725-03""]",True,0.976
+txn-c4f7250c67f3,Without verification,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""c4f725-03""]","[""c4f725-03""]",True,0.929
+txn-d8027f041728,Conventional RAG,noisy,timeout,timeout,"[""timeout"", ""gateway"", ""network""]","[""d8027f-05""]","[""d8027f-05""]",True,0.981
+txn-d8027f041728,PInTrace,noisy,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""d8027f-05"", ""d8027f-04""]","[""d8027f-04"", ""d8027f-05""]",True,0.964
+txn-d8027f041728,Without verification,noisy,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""d8027f-05""]","[""d8027f-05""]",True,0.881
+txn-d8027f041728,Direct diagnosis,noisy,timeout,timeout,"[""timeout"", ""gateway"", ""auth""]","[""d8027f-05""]","[""d8027f-05""]",True,0.205
+txn-4899bb459fdf,PInTrace,incomplete,timeout,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.788
+txn-4899bb459fdf,Without verification,incomplete,timeout,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],True,0.745
+txn-4899bb459fdf,Direct diagnosis,incomplete,timeout,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.118
+txn-4899bb459fdf,Conventional RAG,incomplete,timeout,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],True,0.736
+txn-b38833183edb,Without verification,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""b38833-03""]","[""b38833-03""]",True,0.851
+txn-b38833183edb,Direct diagnosis,transient,timeout,timeout,"[""timeout"", ""auth"", ""database""]","[""b38833-03""]","[""b38833-03""]",True,0.144
+txn-b38833183edb,Conventional RAG,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""b38833-03""]","[""b38833-03""]",True,0.861
+txn-b38833183edb,PInTrace,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""b38833-03"", ""b38833-02""]","[""b38833-02"", ""b38833-03""]",True,0.964
+txn-c71fcaa1718e,Direct diagnosis,standard,timeout,timeout,"[""timeout"", ""auth"", ""database""]","[""c71fca-03""]","[""c71fca-03""]",True,0.163
+txn-c71fcaa1718e,Conventional RAG,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""c71fca-03""]","[""c71fca-03""]",True,0.89
+txn-c71fcaa1718e,PInTrace,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""c71fca-03"", ""c71fca-02""]","[""c71fca-02"", ""c71fca-03""]",True,0.875
+txn-c71fcaa1718e,Without verification,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""c71fca-03""]","[""c71fca-03""]",True,0.83
+txn-bce8255d4b38,Conventional RAG,noisy,timeout,timeout,"[""timeout"", ""gateway"", ""network""]","[""bce825-05""]","[""bce825-05""]",True,0.938
+txn-bce8255d4b38,PInTrace,noisy,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""bce825-05"", ""bce825-04""]","[""bce825-04"", ""bce825-05""]",True,0.921
+txn-bce8255d4b38,Without verification,noisy,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""bce825-05""]","[""bce825-05""]",True,0.874
+txn-bce8255d4b38,Direct diagnosis,noisy,timeout,timeout,"[""timeout"", ""gateway"", ""auth""]","[""bce825-05""]","[""bce825-05""]",True,0.192
+txn-f94565c1d4b4,PInTrace,incomplete,timeout,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.784
+txn-f94565c1d4b4,Without verification,incomplete,timeout,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],True,0.764
+txn-f94565c1d4b4,Direct diagnosis,incomplete,timeout,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.122
+txn-f94565c1d4b4,Conventional RAG,incomplete,timeout,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],True,0.736
+txn-c49014c25b99,Without verification,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""c49014-03""]","[""c49014-03""]",True,0.854
+txn-c49014c25b99,Direct diagnosis,transient,timeout,timeout,"[""timeout"", ""auth"", ""database""]","[""c49014-03""]","[""c49014-03""]",True,0.148
+txn-c49014c25b99,Conventional RAG,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""c49014-03""]","[""c49014-03""]",True,0.84
+txn-c49014c25b99,PInTrace,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""c49014-03"", ""c49014-02""]","[""c49014-02"", ""c49014-03""]",True,0.883
+txn-b6ae3423bf15,Direct diagnosis,standard,timeout,timeout,"[""timeout"", ""auth"", ""database""]","[""b6ae34-03""]","[""b6ae34-03""]",True,0.147
+txn-b6ae3423bf15,Conventional RAG,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""b6ae34-03""]","[""b6ae34-03""]",True,0.817
+txn-b6ae3423bf15,PInTrace,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""b6ae34-03"", ""b6ae34-02""]","[""b6ae34-02"", ""b6ae34-03""]",True,0.842
+txn-b6ae3423bf15,Without verification,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""b6ae34-03""]","[""b6ae34-03""]",True,0.82
+txn-9732156199d0,Conventional RAG,noisy,timeout,timeout,"[""timeout"", ""gateway"", ""network""]","[""973215-05""]","[""973215-05""]",True,0.935
+txn-9732156199d0,PInTrace,noisy,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""973215-05"", ""973215-04""]","[""973215-04"", ""973215-05""]",True,0.908
+txn-9732156199d0,Without verification,noisy,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""973215-05""]","[""973215-05""]",True,0.881
+txn-9732156199d0,Direct diagnosis,noisy,timeout,timeout,"[""timeout"", ""gateway"", ""auth""]","[""973215-05""]","[""973215-05""]",True,0.197
+txn-84256bc9947a,PInTrace,incomplete,timeout,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.771
+txn-84256bc9947a,Without verification,incomplete,timeout,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],True,0.758
+txn-84256bc9947a,Direct diagnosis,incomplete,timeout,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.118
+txn-84256bc9947a,Conventional RAG,incomplete,timeout,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],True,0.733
+txn-d962e98f559d,Without verification,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""d962e9-03""]","[""d962e9-03""]",True,0.829
+txn-d962e98f559d,Direct diagnosis,transient,timeout,timeout,"[""timeout"", ""auth"", ""database""]","[""d962e9-03""]","[""d962e9-03""]",True,0.143
+txn-d962e98f559d,Conventional RAG,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""d962e9-03""]","[""d962e9-03""]",True,0.898
+txn-d962e98f559d,PInTrace,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""d962e9-03"", ""d962e9-02""]","[""d962e9-02"", ""d962e9-03""]",True,0.845
+txn-2ebc8bfb2fcf,Direct diagnosis,standard,timeout,timeout,"[""timeout"", ""auth"", ""database""]","[""2ebc8b-03""]","[""2ebc8b-03""]",True,0.143
+txn-2ebc8bfb2fcf,Conventional RAG,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""2ebc8b-03""]","[""2ebc8b-03""]",True,0.789
+txn-2ebc8bfb2fcf,PInTrace,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""2ebc8b-03"", ""2ebc8b-02""]","[""2ebc8b-02"", ""2ebc8b-03""]",True,0.838
+txn-2ebc8bfb2fcf,Without verification,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""2ebc8b-03""]","[""2ebc8b-03""]",True,0.804
+txn-8827c299f156,Conventional RAG,noisy,timeout,timeout,"[""timeout"", ""gateway"", ""network""]","[""8827c2-05""]","[""8827c2-05""]",True,0.928
+txn-8827c299f156,PInTrace,noisy,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""8827c2-05"", ""8827c2-04""]","[""8827c2-04"", ""8827c2-05""]",True,0.943
+txn-8827c299f156,Without verification,noisy,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""8827c2-05""]","[""8827c2-05""]",True,0.875
+txn-8827c299f156,Direct diagnosis,noisy,timeout,timeout,"[""timeout"", ""gateway"", ""auth""]","[""8827c2-05""]","[""8827c2-05""]",True,0.195
+txn-508d5edf44c0,PInTrace,incomplete,timeout,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.781
+txn-508d5edf44c0,Without verification,incomplete,timeout,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],True,0.745
+txn-508d5edf44c0,Direct diagnosis,incomplete,timeout,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.117
+txn-508d5edf44c0,Conventional RAG,incomplete,timeout,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],True,0.74
+txn-6dd031cd3165,Without verification,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""6dd031-03""]","[""6dd031-03""]",True,0.821
+txn-6dd031cd3165,Direct diagnosis,transient,timeout,timeout,"[""timeout"", ""auth"", ""database""]","[""6dd031-03""]","[""6dd031-03""]",True,0.144
+txn-6dd031cd3165,Conventional RAG,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""6dd031-03""]","[""6dd031-03""]",True,0.8
+txn-6dd031cd3165,PInTrace,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""6dd031-03"", ""6dd031-02""]","[""6dd031-02"", ""6dd031-03""]",True,0.839
+txn-93315b3ce9b3,Direct diagnosis,standard,timeout,timeout,"[""timeout"", ""auth"", ""database""]","[""93315b-03""]","[""93315b-03""]",True,0.143
+txn-93315b3ce9b3,Conventional RAG,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""93315b-03""]","[""93315b-03""]",True,0.786
+txn-93315b3ce9b3,PInTrace,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""93315b-03"", ""93315b-02""]","[""93315b-02"", ""93315b-03""]",True,0.836
+txn-93315b3ce9b3,Without verification,standard,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""93315b-03""]","[""93315b-03""]",True,0.812
+txn-6179676b1b69,Conventional RAG,noisy,timeout,timeout,"[""timeout"", ""gateway"", ""network""]","[""617967-05""]","[""617967-05""]",True,0.988
+txn-6179676b1b69,PInTrace,noisy,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""617967-05"", ""617967-04""]","[""617967-04"", ""617967-05""]",True,0.93
+txn-6179676b1b69,Without verification,noisy,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""617967-05""]","[""617967-05""]",True,0.908
+txn-6179676b1b69,Direct diagnosis,noisy,timeout,gateway,"[""gateway"", ""timeout"", ""auth""]","[""617967-01""]",[],False,0.201
+txn-75a3254a9493,PInTrace,incomplete,timeout,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.782
+txn-75a3254a9493,Without verification,incomplete,timeout,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],True,0.766
+txn-75a3254a9493,Direct diagnosis,incomplete,timeout,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.118
+txn-75a3254a9493,Conventional RAG,incomplete,timeout,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],True,0.724
+txn-d8dc94c662cd,Without verification,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""d8dc94-03""]","[""d8dc94-03""]",True,0.839
+txn-d8dc94c662cd,Direct diagnosis,transient,timeout,timeout,"[""timeout"", ""auth"", ""database""]","[""d8dc94-03""]","[""d8dc94-03""]",True,0.143
+txn-d8dc94c662cd,Conventional RAG,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""d8dc94-03""]","[""d8dc94-03""]",True,0.808
+txn-d8dc94c662cd,PInTrace,transient,timeout,timeout,"[""timeout"", ""network"", ""gateway""]","[""d8dc94-03"", ""d8dc94-02""]","[""d8dc94-02"", ""d8dc94-03""]",True,0.839
+txn-ad2125ee8c4c,Direct diagnosis,standard,gateway,gateway,"[""gateway"", ""auth"", ""database""]","[""ad2125-03""]","[""ad2125-03""]",True,0.154
+txn-ad2125ee8c4c,Conventional RAG,standard,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.843
+txn-ad2125ee8c4c,PInTrace,standard,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""ad2125-03"", ""ad2125-02""]","[""ad2125-02"", ""ad2125-03""]",True,0.875
+txn-ad2125ee8c4c,Without verification,standard,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.843
+txn-b6dcfaa30751,Conventional RAG,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""b6dcfa-05"", ""b6dcfa-01""]","[""b6dcfa-05""]",True,0.924
+txn-b6dcfaa30751,PInTrace,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""b6dcfa-05"", ""b6dcfa-04""]","[""b6dcfa-04"", ""b6dcfa-05""]",True,0.931
+txn-b6dcfaa30751,Without verification,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""b6dcfa-05""]","[""b6dcfa-05""]",True,0.883
+txn-b6dcfaa30751,Direct diagnosis,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""auth""]","[""b6dcfa-05"", ""b6dcfa-01""]","[""b6dcfa-05""]",True,0.204
+txn-0500f5bffffb,PInTrace,incomplete,gateway,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.785
+txn-0500f5bffffb,Without verification,incomplete,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.744
+txn-0500f5bffffb,Direct diagnosis,incomplete,gateway,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.117
+txn-0500f5bffffb,Conventional RAG,incomplete,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.72
+txn-9761e0cb1e6b,Without verification,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""9761e0-03""]","[""9761e0-03""]",True,0.845
+txn-9761e0cb1e6b,Direct diagnosis,transient,gateway,gateway,"[""gateway"", ""timeout"", ""auth""]","[""9761e0-03""]","[""9761e0-03""]",True,0.146
+txn-9761e0cb1e6b,Conventional RAG,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""9761e0-03""]","[""9761e0-03""]",True,0.818
+txn-9761e0cb1e6b,PInTrace,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""9761e0-03"", ""9761e0-02""]","[""9761e0-02"", ""9761e0-03""]",True,0.87
+txn-fa6bb5ef5e70,Direct diagnosis,standard,gateway,gateway,"[""gateway"", ""timeout"", ""auth""]","[""fa6bb5-03""]","[""fa6bb5-03""]",True,0.152
+txn-fa6bb5ef5e70,Conventional RAG,standard,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""fa6bb5-03""]","[""fa6bb5-03""]",True,0.828
+txn-fa6bb5ef5e70,PInTrace,standard,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""fa6bb5-03"", ""fa6bb5-02""]","[""fa6bb5-02"", ""fa6bb5-03""]",True,0.859
+txn-fa6bb5ef5e70,Without verification,standard,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""fa6bb5-03""]","[""fa6bb5-03""]",True,0.821
+txn-9eab3f19711e,Conventional RAG,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""9eab3f-05"", ""9eab3f-01""]","[""9eab3f-05""]",True,0.929
+txn-9eab3f19711e,PInTrace,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""9eab3f-05"", ""9eab3f-04""]","[""9eab3f-04"", ""9eab3f-05""]",True,0.928
+txn-9eab3f19711e,Without verification,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""9eab3f-05""]","[""9eab3f-05""]",True,0.896
+txn-9eab3f19711e,Direct diagnosis,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""auth""]","[""9eab3f-05"", ""9eab3f-01""]","[""9eab3f-05""]",True,0.193
+txn-b71e2169c619,PInTrace,incomplete,gateway,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.774
+txn-b71e2169c619,Without verification,incomplete,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.749
+txn-b71e2169c619,Direct diagnosis,incomplete,gateway,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.118
+txn-b71e2169c619,Conventional RAG,incomplete,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.721
+txn-3aa04792c102,Without verification,transient,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.856
+txn-3aa04792c102,Direct diagnosis,transient,gateway,gateway,"[""gateway"", ""auth"", ""database""]","[""3aa047-03""]","[""3aa047-03""]",True,0.151
+txn-3aa04792c102,Conventional RAG,transient,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.824
+txn-3aa04792c102,PInTrace,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""3aa047-03"", ""3aa047-02""]","[""3aa047-02"", ""3aa047-03""]",True,0.867
+txn-fdaeef2bcaab,Direct diagnosis,standard,gateway,gateway,"[""gateway"", ""timeout"", ""auth""]","[""fdaeef-03""]","[""fdaeef-03""]",True,0.157
+txn-fdaeef2bcaab,Conventional RAG,standard,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""fdaeef-03""]","[""fdaeef-03""]",True,0.817
+txn-fdaeef2bcaab,PInTrace,standard,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""fdaeef-03"", ""fdaeef-02""]","[""fdaeef-02"", ""fdaeef-03""]",True,0.86
+txn-fdaeef2bcaab,Without verification,standard,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""fdaeef-03""]","[""fdaeef-03""]",True,0.838
+txn-f2dfd3c17334,Conventional RAG,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""f2dfd3-05"", ""f2dfd3-01""]","[""f2dfd3-05""]",True,0.925
+txn-f2dfd3c17334,PInTrace,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""f2dfd3-05"", ""f2dfd3-04""]","[""f2dfd3-04"", ""f2dfd3-05""]",True,0.924
+txn-f2dfd3c17334,Without verification,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""f2dfd3-05""]","[""f2dfd3-05""]",True,0.885
+txn-f2dfd3c17334,Direct diagnosis,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""auth""]","[""f2dfd3-05"", ""f2dfd3-01""]","[""f2dfd3-05""]",True,0.21
+txn-d53d7b32fabb,PInTrace,incomplete,gateway,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.784
+txn-d53d7b32fabb,Without verification,incomplete,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.746
+txn-d53d7b32fabb,Direct diagnosis,incomplete,gateway,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.116
+txn-d53d7b32fabb,Conventional RAG,incomplete,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.725
+txn-a76307d27934,Without verification,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""a76307-03""]","[""a76307-03""]",True,0.847
+txn-a76307d27934,Direct diagnosis,transient,gateway,gateway,"[""gateway"", ""timeout"", ""auth""]","[""a76307-03""]","[""a76307-03""]",True,0.146
+txn-a76307d27934,Conventional RAG,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""a76307-03""]","[""a76307-03""]",True,0.812
+txn-a76307d27934,PInTrace,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""a76307-03"", ""a76307-02""]","[""a76307-02"", ""a76307-03""]",True,0.866
+txn-900e3dadf2e8,Direct diagnosis,standard,gateway,gateway,"[""gateway"", ""auth"", ""database""]","[""900e3d-03""]","[""900e3d-03""]",True,0.151
+txn-900e3dadf2e8,Conventional RAG,standard,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.834
+txn-900e3dadf2e8,PInTrace,standard,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""900e3d-03"", ""900e3d-02""]","[""900e3d-02"", ""900e3d-03""]",True,0.886
+txn-900e3dadf2e8,Without verification,standard,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.838
+txn-4882e559dbb2,Conventional RAG,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""4882e5-05"", ""4882e5-01""]","[""4882e5-05""]",True,0.935
+txn-4882e559dbb2,PInTrace,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""4882e5-05"", ""4882e5-04""]","[""4882e5-04"", ""4882e5-05""]",True,0.915
+txn-4882e559dbb2,Without verification,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""4882e5-05""]","[""4882e5-05""]",True,0.893
+txn-4882e559dbb2,Direct diagnosis,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""auth""]","[""4882e5-05"", ""4882e5-01""]","[""4882e5-05""]",True,0.199
+txn-bed9d2447cb9,PInTrace,incomplete,gateway,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.78
+txn-bed9d2447cb9,Without verification,incomplete,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.743
+txn-bed9d2447cb9,Direct diagnosis,incomplete,gateway,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.122
+txn-bed9d2447cb9,Conventional RAG,incomplete,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.736
+txn-2e703d776476,Without verification,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""2e703d-03""]","[""2e703d-03""]",True,0.858
+txn-2e703d776476,Direct diagnosis,transient,gateway,gateway,"[""gateway"", ""timeout"", ""auth""]","[""2e703d-03""]","[""2e703d-03""]",True,0.151
+txn-2e703d776476,Conventional RAG,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""2e703d-03""]","[""2e703d-03""]",True,0.836
+txn-2e703d776476,PInTrace,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""2e703d-03"", ""2e703d-02""]","[""2e703d-02"", ""2e703d-03""]",True,0.867
+txn-a1c4b602ef1b,Direct diagnosis,standard,gateway,gateway,"[""gateway"", ""auth"", ""database""]","[""a1c4b6-03""]","[""a1c4b6-03""]",True,0.154
+txn-a1c4b602ef1b,Conventional RAG,standard,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.84
+txn-a1c4b602ef1b,PInTrace,standard,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""a1c4b6-03"", ""a1c4b6-02""]","[""a1c4b6-02"", ""a1c4b6-03""]",True,0.874
+txn-a1c4b602ef1b,Without verification,standard,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.846
+txn-4937ed22d6f2,Conventional RAG,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""4937ed-05"", ""4937ed-01""]","[""4937ed-05""]",True,0.93
+txn-4937ed22d6f2,PInTrace,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""4937ed-05"", ""4937ed-04""]","[""4937ed-04"", ""4937ed-05""]",True,0.936
+txn-4937ed22d6f2,Without verification,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""4937ed-05""]","[""4937ed-05""]",True,1.691
+txn-4937ed22d6f2,Direct diagnosis,noisy,gateway,gateway,"[""gateway"", ""timeout"", ""auth""]","[""4937ed-05"", ""4937ed-01""]","[""4937ed-05""]",True,0.217
+txn-3f7583d2f947,PInTrace,incomplete,gateway,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.811
+txn-3f7583d2f947,Without verification,incomplete,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.767
+txn-3f7583d2f947,Direct diagnosis,incomplete,gateway,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.124
+txn-3f7583d2f947,Conventional RAG,incomplete,gateway,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.748
+txn-37d8165963e8,Without verification,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""37d816-03""]","[""37d816-03""]",True,0.857
+txn-37d8165963e8,Direct diagnosis,transient,gateway,gateway,"[""gateway"", ""timeout"", ""auth""]","[""37d816-03""]","[""37d816-03""]",True,0.151
+txn-37d8165963e8,Conventional RAG,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""37d816-03""]","[""37d816-03""]",True,0.827
+txn-37d8165963e8,PInTrace,transient,gateway,gateway,"[""gateway"", ""timeout"", ""network""]","[""37d816-03"", ""37d816-02""]","[""37d816-02"", ""37d816-03""]",True,0.866
+txn-368b829092bf,Direct diagnosis,standard,network,network,"[""network"", ""auth"", ""database""]","[""368b82-03""]","[""368b82-03""]",True,0.149
+txn-368b829092bf,Conventional RAG,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""368b82-03""]","[""368b82-03""]",True,0.83
+txn-368b829092bf,PInTrace,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""368b82-03"", ""368b82-02""]","[""368b82-02"", ""368b82-03""]",True,0.87
+txn-368b829092bf,Without verification,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""368b82-03""]","[""368b82-03""]",True,0.847
+txn-44860d67b366,Conventional RAG,noisy,network,network,"[""network"", ""gateway"", ""timeout""]","[""44860d-05""]","[""44860d-05""]",True,0.949
+txn-44860d67b366,PInTrace,noisy,network,network,"[""network"", ""timeout"", ""gateway""]","[""44860d-05"", ""44860d-04""]","[""44860d-04"", ""44860d-05""]",True,0.924
+txn-44860d67b366,Without verification,noisy,network,network,"[""network"", ""timeout"", ""gateway""]","[""44860d-05""]","[""44860d-05""]",True,0.906
+txn-44860d67b366,Direct diagnosis,noisy,network,network,"[""network"", ""gateway"", ""auth""]","[""44860d-05""]","[""44860d-05""]",True,0.203
+txn-471ef5f5ba41,PInTrace,incomplete,network,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.778
+txn-471ef5f5ba41,Without verification,incomplete,network,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.753
+txn-471ef5f5ba41,Direct diagnosis,incomplete,network,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.118
+txn-471ef5f5ba41,Conventional RAG,incomplete,network,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.721
+txn-3e28e66a3733,Without verification,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""3e28e6-03""]","[""3e28e6-03""]",True,0.835
+txn-3e28e66a3733,Direct diagnosis,transient,network,network,"[""network"", ""auth"", ""database""]","[""3e28e6-03""]","[""3e28e6-03""]",True,0.145
+txn-3e28e66a3733,Conventional RAG,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""3e28e6-03""]","[""3e28e6-03""]",True,0.812
+txn-3e28e66a3733,PInTrace,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""3e28e6-03"", ""3e28e6-02""]","[""3e28e6-02"", ""3e28e6-03""]",True,0.862
+txn-0f6a929463a5,Direct diagnosis,standard,network,network,"[""network"", ""auth"", ""database""]","[""0f6a92-03""]","[""0f6a92-03""]",True,0.157
+txn-0f6a929463a5,Conventional RAG,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""0f6a92-03""]","[""0f6a92-03""]",True,0.808
+txn-0f6a929463a5,PInTrace,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""0f6a92-03"", ""0f6a92-02""]","[""0f6a92-02"", ""0f6a92-03""]",True,0.851
+txn-0f6a929463a5,Without verification,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""0f6a92-03""]","[""0f6a92-03""]",True,0.823
+txn-e9900b6951b3,Conventional RAG,noisy,network,network,"[""network"", ""gateway"", ""timeout""]","[""e9900b-05""]","[""e9900b-05""]",True,0.943
+txn-e9900b6951b3,PInTrace,noisy,network,network,"[""network"", ""timeout"", ""gateway""]","[""e9900b-05"", ""e9900b-04""]","[""e9900b-04"", ""e9900b-05""]",True,0.928
+txn-e9900b6951b3,Without verification,noisy,network,network,"[""network"", ""timeout"", ""gateway""]","[""e9900b-05""]","[""e9900b-05""]",True,0.983
+txn-e9900b6951b3,Direct diagnosis,noisy,network,gateway,"[""gateway"", ""network"", ""auth""]","[""e9900b-01""]",[],False,0.202
+txn-d974f0a612e1,PInTrace,incomplete,network,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.796
+txn-d974f0a612e1,Without verification,incomplete,network,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.75
+txn-d974f0a612e1,Direct diagnosis,incomplete,network,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.118
+txn-d974f0a612e1,Conventional RAG,incomplete,network,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.735
+txn-de37960a80da,Without verification,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""de3796-03""]","[""de3796-03""]",True,0.835
+txn-de37960a80da,Direct diagnosis,transient,network,network,"[""network"", ""auth"", ""database""]","[""de3796-03""]","[""de3796-03""]",True,0.145
+txn-de37960a80da,Conventional RAG,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""de3796-03""]","[""de3796-03""]",True,0.828
+txn-de37960a80da,PInTrace,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""de3796-03"", ""de3796-02""]","[""de3796-02"", ""de3796-03""]",True,0.876
+txn-6ceb85102adc,Direct diagnosis,standard,network,network,"[""network"", ""auth"", ""database""]","[""6ceb85-03""]","[""6ceb85-03""]",True,0.149
+txn-6ceb85102adc,Conventional RAG,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""6ceb85-03""]","[""6ceb85-03""]",True,0.813
+txn-6ceb85102adc,PInTrace,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""6ceb85-03"", ""6ceb85-02""]","[""6ceb85-02"", ""6ceb85-03""]",True,0.873
+txn-6ceb85102adc,Without verification,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""6ceb85-03""]","[""6ceb85-03""]",True,0.819
+txn-5f5850c05c5b,Conventional RAG,noisy,network,network,"[""network"", ""gateway"", ""timeout""]","[""5f5850-05""]","[""5f5850-05""]",True,0.95
+txn-5f5850c05c5b,PInTrace,noisy,network,network,"[""network"", ""timeout"", ""gateway""]","[""5f5850-05"", ""5f5850-04""]","[""5f5850-04"", ""5f5850-05""]",True,0.924
+txn-5f5850c05c5b,Without verification,noisy,network,network,"[""network"", ""timeout"", ""gateway""]","[""5f5850-05""]","[""5f5850-05""]",True,0.901
+txn-5f5850c05c5b,Direct diagnosis,noisy,network,network,"[""network"", ""gateway"", ""auth""]","[""5f5850-05""]","[""5f5850-05""]",True,0.196
+txn-27e06994ef90,PInTrace,incomplete,network,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.776
+txn-27e06994ef90,Without verification,incomplete,network,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.772
+txn-27e06994ef90,Direct diagnosis,incomplete,network,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.119
+txn-27e06994ef90,Conventional RAG,incomplete,network,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.743
+txn-5abf7e6bd113,Without verification,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""5abf7e-03""]","[""5abf7e-03""]",True,0.843
+txn-5abf7e6bd113,Direct diagnosis,transient,network,network,"[""network"", ""auth"", ""database""]","[""5abf7e-03""]","[""5abf7e-03""]",True,0.146
+txn-5abf7e6bd113,Conventional RAG,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""5abf7e-03""]","[""5abf7e-03""]",True,0.834
+txn-5abf7e6bd113,PInTrace,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""5abf7e-03"", ""5abf7e-02""]","[""5abf7e-02"", ""5abf7e-03""]",True,0.857
+txn-85eb7bef34fb,Direct diagnosis,standard,network,network,"[""network"", ""auth"", ""database""]","[""85eb7b-03""]","[""85eb7b-03""]",True,0.161
+txn-85eb7bef34fb,Conventional RAG,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""85eb7b-03""]","[""85eb7b-03""]",True,0.834
+txn-85eb7bef34fb,PInTrace,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""85eb7b-03"", ""85eb7b-02""]","[""85eb7b-02"", ""85eb7b-03""]",True,0.88
+txn-85eb7bef34fb,Without verification,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""85eb7b-03""]","[""85eb7b-03""]",True,0.838
+txn-5fa3ab66a5ec,Conventional RAG,noisy,network,network,"[""network"", ""gateway"", ""timeout""]","[""5fa3ab-05""]","[""5fa3ab-05""]",True,0.942
+txn-5fa3ab66a5ec,PInTrace,noisy,network,network,"[""network"", ""timeout"", ""gateway""]","[""5fa3ab-05"", ""5fa3ab-04""]","[""5fa3ab-04"", ""5fa3ab-05""]",True,0.931
+txn-5fa3ab66a5ec,Without verification,noisy,network,network,"[""network"", ""timeout"", ""gateway""]","[""5fa3ab-05""]","[""5fa3ab-05""]",True,0.894
+txn-5fa3ab66a5ec,Direct diagnosis,noisy,network,gateway,"[""gateway"", ""network"", ""auth""]","[""5fa3ab-01""]",[],False,0.198
+txn-6dc893622339,PInTrace,incomplete,network,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.783
+txn-6dc893622339,Without verification,incomplete,network,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.792
+txn-6dc893622339,Direct diagnosis,incomplete,network,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.121
+txn-6dc893622339,Conventional RAG,incomplete,network,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.749
+txn-2e7c12869db2,Without verification,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""2e7c12-03""]","[""2e7c12-03""]",True,0.838
+txn-2e7c12869db2,Direct diagnosis,transient,network,network,"[""network"", ""auth"", ""database""]","[""2e7c12-03""]","[""2e7c12-03""]",True,0.146
+txn-2e7c12869db2,Conventional RAG,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""2e7c12-03""]","[""2e7c12-03""]",True,0.821
+txn-2e7c12869db2,PInTrace,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""2e7c12-03"", ""2e7c12-02""]","[""2e7c12-02"", ""2e7c12-03""]",True,0.86
+txn-61c431850b2b,Direct diagnosis,standard,network,network,"[""network"", ""auth"", ""database""]","[""61c431-03""]","[""61c431-03""]",True,0.147
+txn-61c431850b2b,Conventional RAG,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""61c431-03""]","[""61c431-03""]",True,0.812
+txn-61c431850b2b,PInTrace,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""61c431-03"", ""61c431-02""]","[""61c431-02"", ""61c431-03""]",True,0.867
+txn-61c431850b2b,Without verification,standard,network,network,"[""network"", ""timeout"", ""gateway""]","[""61c431-03""]","[""61c431-03""]",True,0.829
+txn-f59d0062f861,Conventional RAG,noisy,network,network,"[""network"", ""gateway"", ""timeout""]","[""f59d00-05""]","[""f59d00-05""]",True,0.937
+txn-f59d0062f861,PInTrace,noisy,network,network,"[""network"", ""timeout"", ""gateway""]","[""f59d00-05"", ""f59d00-04""]","[""f59d00-04"", ""f59d00-05""]",True,0.923
+txn-f59d0062f861,Without verification,noisy,network,network,"[""network"", ""timeout"", ""gateway""]","[""f59d00-05""]","[""f59d00-05""]",True,0.899
+txn-f59d0062f861,Direct diagnosis,noisy,network,network,"[""network"", ""gateway"", ""auth""]","[""f59d00-05""]","[""f59d00-05""]",True,0.198
+txn-df27c586fbcc,PInTrace,incomplete,network,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.78
+txn-df27c586fbcc,Without verification,incomplete,network,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.756
+txn-df27c586fbcc,Direct diagnosis,incomplete,network,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.118
+txn-df27c586fbcc,Conventional RAG,incomplete,network,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.726
+txn-c759846f2469,Without verification,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""c75984-03""]","[""c75984-03""]",True,0.832
+txn-c759846f2469,Direct diagnosis,transient,network,network,"[""network"", ""auth"", ""database""]","[""c75984-03""]","[""c75984-03""]",True,0.151
+txn-c759846f2469,Conventional RAG,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""c75984-03""]","[""c75984-03""]",True,0.82
+txn-c759846f2469,PInTrace,transient,network,network,"[""network"", ""timeout"", ""gateway""]","[""c75984-03"", ""c75984-02""]","[""c75984-02"", ""c75984-03""]",True,0.855
+txn-b16d95248411,Direct diagnosis,standard,rate,rate,"[""rate"", ""auth"", ""database""]","[""b16d95-03""]","[""b16d95-03""]",True,0.151
+txn-b16d95248411,Conventional RAG,standard,rate,rate,"[""rate"", ""timeout"", ""network""]","[""b16d95-03""]","[""b16d95-03""]",True,0.844
+txn-b16d95248411,PInTrace,standard,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""b16d95-03"", ""b16d95-02""]","[""b16d95-02"", ""b16d95-03""]",True,0.881
+txn-b16d95248411,Without verification,standard,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""b16d95-03""]","[""b16d95-03""]",True,0.846
+txn-2f15e807f0bf,Conventional RAG,noisy,rate,rate,"[""rate"", ""gateway"", ""timeout""]","[""2f15e8-05""]","[""2f15e8-05""]",True,0.939
+txn-2f15e807f0bf,PInTrace,noisy,rate,rate,"[""rate"", ""timeout"", ""network""]","[""2f15e8-05"", ""2f15e8-04""]","[""2f15e8-04"", ""2f15e8-05""]",True,0.946
+txn-2f15e807f0bf,Without verification,noisy,rate,rate,"[""rate"", ""timeout"", ""network""]","[""2f15e8-05""]","[""2f15e8-05""]",True,0.899
+txn-2f15e807f0bf,Direct diagnosis,noisy,rate,rate,"[""rate"", ""gateway"", ""auth""]","[""2f15e8-05""]","[""2f15e8-05""]",True,0.2
+txn-090872c1a41d,PInTrace,incomplete,rate,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.784
+txn-090872c1a41d,Without verification,incomplete,rate,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.745
+txn-090872c1a41d,Direct diagnosis,incomplete,rate,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.12
+txn-090872c1a41d,Conventional RAG,incomplete,rate,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.756
+txn-c1e9ded77f2b,Without verification,transient,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""c1e9de-03""]","[""c1e9de-03""]",True,0.847
+txn-c1e9ded77f2b,Direct diagnosis,transient,rate,rate,"[""rate"", ""auth"", ""database""]","[""c1e9de-03""]","[""c1e9de-03""]",True,0.148
+txn-c1e9ded77f2b,Conventional RAG,transient,rate,rate,"[""rate"", ""timeout"", ""network""]","[""c1e9de-03""]","[""c1e9de-03""]",True,0.842
+txn-c1e9ded77f2b,PInTrace,transient,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""c1e9de-03"", ""c1e9de-02""]","[""c1e9de-02"", ""c1e9de-03""]",True,0.886
+txn-23cc222240ea,Direct diagnosis,standard,rate,rate,"[""rate"", ""auth"", ""database""]","[""23cc22-03""]","[""23cc22-03""]",True,0.154
+txn-23cc222240ea,Conventional RAG,standard,rate,timeout,"[""timeout"", ""network"", ""rate""]",[],[],False,0.842
+txn-23cc222240ea,PInTrace,standard,rate,rate,"[""rate"", ""timeout"", ""network""]","[""23cc22-03"", ""23cc22-02""]","[""23cc22-02"", ""23cc22-03""]",True,0.883
+txn-23cc222240ea,Without verification,standard,rate,timeout,"[""timeout"", ""network"", ""rate""]",[],[],False,0.839
+txn-a47d9af1002d,Conventional RAG,noisy,rate,rate,"[""rate"", ""gateway"", ""timeout""]","[""a47d9a-05""]","[""a47d9a-05""]",True,0.955
+txn-a47d9af1002d,PInTrace,noisy,rate,rate,"[""rate"", ""timeout"", ""network""]","[""a47d9a-05"", ""a47d9a-04""]","[""a47d9a-04"", ""a47d9a-05""]",True,0.926
+txn-a47d9af1002d,Without verification,noisy,rate,rate,"[""rate"", ""timeout"", ""network""]","[""a47d9a-05""]","[""a47d9a-05""]",True,0.906
+txn-a47d9af1002d,Direct diagnosis,noisy,rate,rate,"[""rate"", ""gateway"", ""auth""]","[""a47d9a-05""]","[""a47d9a-05""]",True,0.198
+txn-b3f2674be40d,PInTrace,incomplete,rate,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.782
+txn-b3f2674be40d,Without verification,incomplete,rate,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.758
+txn-b3f2674be40d,Direct diagnosis,incomplete,rate,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.118
+txn-b3f2674be40d,Conventional RAG,incomplete,rate,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.729
+txn-191d12341a02,Without verification,transient,rate,timeout,"[""timeout"", ""network"", ""rate""]",[],[],False,0.852
+txn-191d12341a02,Direct diagnosis,transient,rate,rate,"[""rate"", ""auth"", ""database""]","[""191d12-03""]","[""191d12-03""]",True,0.15
+txn-191d12341a02,Conventional RAG,transient,rate,timeout,"[""timeout"", ""network"", ""rate""]",[],[],False,0.828
+txn-191d12341a02,PInTrace,transient,rate,rate,"[""rate"", ""timeout"", ""network""]","[""191d12-03"", ""191d12-02""]","[""191d12-02"", ""191d12-03""]",True,0.863
+txn-538cd2e5081b,Direct diagnosis,standard,rate,rate,"[""rate"", ""auth"", ""database""]","[""538cd2-03""]","[""538cd2-03""]",True,0.161
+txn-538cd2e5081b,Conventional RAG,standard,rate,rate,"[""rate"", ""timeout"", ""network""]","[""538cd2-03""]","[""538cd2-03""]",True,0.843
+txn-538cd2e5081b,PInTrace,standard,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""538cd2-03"", ""538cd2-02""]","[""538cd2-02"", ""538cd2-03""]",True,0.882
+txn-538cd2e5081b,Without verification,standard,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""538cd2-03""]","[""538cd2-03""]",True,0.853
+txn-68dcb4e20435,Conventional RAG,noisy,rate,rate,"[""rate"", ""gateway"", ""timeout""]","[""68dcb4-05""]","[""68dcb4-05""]",True,1.084
+txn-68dcb4e20435,PInTrace,noisy,rate,rate,"[""rate"", ""timeout"", ""network""]","[""68dcb4-05"", ""68dcb4-04""]","[""68dcb4-04"", ""68dcb4-05""]",True,1.017
+txn-68dcb4e20435,Without verification,noisy,rate,rate,"[""rate"", ""timeout"", ""network""]","[""68dcb4-05""]","[""68dcb4-05""]",True,0.938
+txn-68dcb4e20435,Direct diagnosis,noisy,rate,rate,"[""rate"", ""gateway"", ""auth""]","[""68dcb4-05""]","[""68dcb4-05""]",True,0.203
+txn-c19cfa477ce7,PInTrace,incomplete,rate,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.797
+txn-c19cfa477ce7,Without verification,incomplete,rate,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.767
+txn-c19cfa477ce7,Direct diagnosis,incomplete,rate,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.121
+txn-c19cfa477ce7,Conventional RAG,incomplete,rate,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.743
+txn-7d92fe4d580a,Without verification,transient,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""7d92fe-03""]","[""7d92fe-03""]",True,0.863
+txn-7d92fe4d580a,Direct diagnosis,transient,rate,rate,"[""rate"", ""auth"", ""database""]","[""7d92fe-03""]","[""7d92fe-03""]",True,0.153
+txn-7d92fe4d580a,Conventional RAG,transient,rate,rate,"[""rate"", ""timeout"", ""network""]","[""7d92fe-03""]","[""7d92fe-03""]",True,0.84
+txn-7d92fe4d580a,PInTrace,transient,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""7d92fe-03"", ""7d92fe-02""]","[""7d92fe-02"", ""7d92fe-03""]",True,0.882
+txn-d28934012259,Direct diagnosis,standard,rate,rate,"[""rate"", ""auth"", ""database""]","[""d28934-03""]","[""d28934-03""]",True,0.151
+txn-d28934012259,Conventional RAG,standard,rate,rate,"[""rate"", ""timeout"", ""network""]","[""d28934-03""]","[""d28934-03""]",True,0.832
+txn-d28934012259,PInTrace,standard,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""d28934-03"", ""d28934-02""]","[""d28934-02"", ""d28934-03""]",True,0.897
+txn-d28934012259,Without verification,standard,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""d28934-03""]","[""d28934-03""]",True,0.864
+txn-80b094b4f6c7,Conventional RAG,noisy,rate,rate,"[""rate"", ""gateway"", ""timeout""]","[""80b094-05""]","[""80b094-05""]",True,0.963
+txn-80b094b4f6c7,PInTrace,noisy,rate,rate,"[""rate"", ""timeout"", ""network""]","[""80b094-05"", ""80b094-04""]","[""80b094-04"", ""80b094-05""]",True,0.949
+txn-80b094b4f6c7,Without verification,noisy,rate,rate,"[""rate"", ""timeout"", ""network""]","[""80b094-05""]","[""80b094-05""]",True,0.937
+txn-80b094b4f6c7,Direct diagnosis,noisy,rate,rate,"[""rate"", ""gateway"", ""auth""]","[""80b094-05""]","[""80b094-05""]",True,0.2
+txn-6ae87cdf1daf,PInTrace,incomplete,rate,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.796
+txn-6ae87cdf1daf,Without verification,incomplete,rate,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.774
+txn-6ae87cdf1daf,Direct diagnosis,incomplete,rate,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.119
+txn-6ae87cdf1daf,Conventional RAG,incomplete,rate,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.775
+txn-7dab9c94a947,Without verification,transient,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""7dab9c-03""]","[""7dab9c-03""]",True,0.963
+txn-7dab9c94a947,Direct diagnosis,transient,rate,rate,"[""rate"", ""auth"", ""database""]","[""7dab9c-03""]","[""7dab9c-03""]",True,0.161
+txn-7dab9c94a947,Conventional RAG,transient,rate,rate,"[""rate"", ""timeout"", ""network""]","[""7dab9c-03""]","[""7dab9c-03""]",True,0.863
+txn-7dab9c94a947,PInTrace,transient,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""7dab9c-03"", ""7dab9c-02""]","[""7dab9c-02"", ""7dab9c-03""]",True,0.881
+txn-f1b5af2b28a3,Direct diagnosis,standard,rate,rate,"[""rate"", ""auth"", ""database""]","[""f1b5af-03""]","[""f1b5af-03""]",True,0.151
+txn-f1b5af2b28a3,Conventional RAG,standard,rate,rate,"[""rate"", ""timeout"", ""network""]","[""f1b5af-03""]","[""f1b5af-03""]",True,0.834
+txn-f1b5af2b28a3,PInTrace,standard,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""f1b5af-03"", ""f1b5af-02""]","[""f1b5af-02"", ""f1b5af-03""]",True,0.878
+txn-f1b5af2b28a3,Without verification,standard,rate,rate,"[""rate"", ""timeout"", ""gateway""]","[""f1b5af-03""]","[""f1b5af-03""]",True,0.85
+txn-2bad64ff4149,Conventional RAG,noisy,rate,rate,"[""rate"", ""gateway"", ""timeout""]","[""2bad64-05""]","[""2bad64-05""]",True,0.959
+txn-2bad64ff4149,PInTrace,noisy,rate,rate,"[""rate"", ""timeout"", ""network""]","[""2bad64-05"", ""2bad64-04""]","[""2bad64-04"", ""2bad64-05""]",True,0.942
+txn-2bad64ff4149,Without verification,noisy,rate,rate,"[""rate"", ""timeout"", ""network""]","[""2bad64-05""]","[""2bad64-05""]",True,0.898
+txn-2bad64ff4149,Direct diagnosis,noisy,rate,rate,"[""rate"", ""gateway"", ""auth""]","[""2bad64-05""]","[""2bad64-05""]",True,0.194
+txn-81181f5e95f4,PInTrace,incomplete,rate,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.784
+txn-81181f5e95f4,Without verification,incomplete,rate,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.75
+txn-81181f5e95f4,Direct diagnosis,incomplete,rate,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.116
+txn-81181f5e95f4,Conventional RAG,incomplete,rate,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.732
+txn-344484a96a4d,Without verification,transient,rate,timeout,"[""timeout"", ""network"", ""rate""]",[],[],False,0.851
+txn-344484a96a4d,Direct diagnosis,transient,rate,rate,"[""rate"", ""auth"", ""database""]","[""344484-03""]","[""344484-03""]",True,0.156
+txn-344484a96a4d,Conventional RAG,transient,rate,timeout,"[""timeout"", ""network"", ""rate""]",[],[],False,0.835
+txn-344484a96a4d,PInTrace,transient,rate,rate,"[""rate"", ""timeout"", ""network""]","[""344484-03"", ""344484-02""]","[""344484-02"", ""344484-03""]",True,0.878
+txn-b0ac0dbf8e69,Direct diagnosis,standard,issuer,issuer,"[""issuer"", ""auth"", ""database""]","[""b0ac0d-04""]","[""b0ac0d-04""]",True,0.161
+txn-b0ac0dbf8e69,Conventional RAG,standard,issuer,issuer,"[""issuer"", ""pool"", ""timeout""]","[""b0ac0d-04""]","[""b0ac0d-04""]",True,0.791
+txn-b0ac0dbf8e69,PInTrace,standard,issuer,issuer,"[""issuer"", ""webhook"", ""pool""]","[""b0ac0d-04"", ""b0ac0d-03""]","[""b0ac0d-03"", ""b0ac0d-04""]",True,1.006
+txn-b0ac0dbf8e69,Without verification,standard,issuer,issuer,"[""issuer"", ""timeout"", ""webhook""]","[""b0ac0d-04""]","[""b0ac0d-04""]",True,0.835
+txn-9f0a8a9a8bc2,Conventional RAG,noisy,issuer,gateway,"[""gateway"", ""issuer"", ""network""]","[""9f0a8a-05"", ""9f0a8a-01""]",[],False,1.058
+txn-9f0a8a9a8bc2,PInTrace,noisy,issuer,issuer,"[""issuer"", ""database"", ""auth""]","[""9f0a8a-08"", ""9f0a8a-07""]","[""9f0a8a-07"", ""9f0a8a-08""]",True,0.985
+txn-9f0a8a9a8bc2,Without verification,noisy,issuer,issuer,"[""issuer"", ""auth"", ""validation""]","[""9f0a8a-08""]","[""9f0a8a-08""]",True,0.94
+txn-9f0a8a9a8bc2,Direct diagnosis,noisy,issuer,gateway,"[""gateway"", ""issuer"", ""auth""]","[""9f0a8a-05"", ""9f0a8a-01""]",[],False,0.259
+txn-bdc61867de2c,PInTrace,incomplete,issuer,,"[""issuer"", ""pool"", ""database""]",[],[],False,0.785
+txn-bdc61867de2c,Without verification,incomplete,issuer,issuer,"[""issuer"", ""pool"", ""validation""]",[],[],True,0.763
+txn-bdc61867de2c,Direct diagnosis,incomplete,issuer,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.139
+txn-bdc61867de2c,Conventional RAG,incomplete,issuer,issuer,"[""issuer"", ""pool"", ""validation""]",[],[],True,0.72
+txn-0fd0044ea4d1,Without verification,transient,issuer,timeout,"[""timeout"", ""issuer"", ""rate""]","[""0fd004-03""]",[],False,0.992
+txn-0fd0044ea4d1,Direct diagnosis,transient,issuer,issuer,"[""issuer"", ""timeout"", ""auth""]","[""0fd004-06""]","[""0fd004-06""]",True,0.208
+txn-0fd0044ea4d1,Conventional RAG,transient,issuer,timeout,"[""timeout"", ""issuer"", ""gateway""]","[""0fd004-03""]",[],False,0.957
+txn-0fd0044ea4d1,PInTrace,transient,issuer,issuer,"[""issuer"", ""timeout"", ""rate""]","[""0fd004-06"", ""0fd004-05""]","[""0fd004-05"", ""0fd004-06""]",True,1.015
+txn-a1e52dc03942,Direct diagnosis,standard,issuer,issuer,"[""issuer"", ""auth"", ""database""]","[""a1e52d-04""]","[""a1e52d-04""]",True,0.173
+txn-a1e52dc03942,Conventional RAG,standard,issuer,issuer,"[""issuer"", ""pool"", ""timeout""]","[""a1e52d-04""]","[""a1e52d-04""]",True,0.794
+txn-a1e52dc03942,PInTrace,standard,issuer,issuer,"[""issuer"", ""webhook"", ""pool""]","[""a1e52d-04"", ""a1e52d-03""]","[""a1e52d-03"", ""a1e52d-04""]",True,0.865
+txn-a1e52dc03942,Without verification,standard,issuer,issuer,"[""issuer"", ""timeout"", ""webhook""]","[""a1e52d-04""]","[""a1e52d-04""]",True,0.815
+txn-d2193a9487f6,Conventional RAG,noisy,issuer,gateway,"[""gateway"", ""issuer"", ""network""]","[""d2193a-05"", ""d2193a-01""]",[],False,1.022
+txn-d2193a9487f6,PInTrace,noisy,issuer,issuer,"[""issuer"", ""webhook"", ""database""]","[""d2193a-08"", ""d2193a-07""]","[""d2193a-07"", ""d2193a-08""]",True,0.951
+txn-d2193a9487f6,Without verification,noisy,issuer,issuer,"[""issuer"", ""auth"", ""validation""]","[""d2193a-08""]","[""d2193a-08""]",True,0.945
+txn-d2193a9487f6,Direct diagnosis,noisy,issuer,gateway,"[""gateway"", ""issuer"", ""auth""]","[""d2193a-05"", ""d2193a-01""]",[],False,0.264
+txn-1d68bedcfefc,PInTrace,incomplete,issuer,,"[""issuer"", ""pool"", ""database""]",[],[],False,0.804
+txn-1d68bedcfefc,Without verification,incomplete,issuer,issuer,"[""issuer"", ""pool"", ""validation""]",[],[],True,0.743
+txn-1d68bedcfefc,Direct diagnosis,incomplete,issuer,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.134
+txn-1d68bedcfefc,Conventional RAG,incomplete,issuer,issuer,"[""issuer"", ""pool"", ""validation""]",[],[],True,0.714
+txn-8510416a4001,Without verification,transient,issuer,timeout,"[""timeout"", ""issuer"", ""rate""]","[""851041-03""]",[],False,0.98
+txn-8510416a4001,Direct diagnosis,transient,issuer,issuer,"[""issuer"", ""timeout"", ""auth""]","[""851041-06""]","[""851041-06""]",True,0.208
+txn-8510416a4001,Conventional RAG,transient,issuer,timeout,"[""timeout"", ""issuer"", ""gateway""]","[""851041-03""]",[],False,0.964
+txn-8510416a4001,PInTrace,transient,issuer,issuer,"[""issuer"", ""timeout"", ""rate""]","[""851041-06"", ""851041-05""]","[""851041-05"", ""851041-06""]",True,1.017
+txn-5851c99322a5,Direct diagnosis,standard,issuer,issuer,"[""issuer"", ""auth"", ""database""]","[""5851c9-04""]","[""5851c9-04""]",True,0.17
+txn-5851c99322a5,Conventional RAG,standard,issuer,issuer,"[""issuer"", ""timeout"", ""pool""]","[""5851c9-04""]","[""5851c9-04""]",True,0.823
+txn-5851c99322a5,PInTrace,standard,issuer,issuer,"[""issuer"", ""pool"", ""network""]","[""5851c9-04"", ""5851c9-03""]","[""5851c9-03"", ""5851c9-04""]",True,0.867
+txn-5851c99322a5,Without verification,standard,issuer,issuer,"[""issuer"", ""network"", ""timeout""]","[""5851c9-04""]","[""5851c9-04""]",True,0.834
+txn-cdefc8143451,Conventional RAG,noisy,issuer,gateway,"[""gateway"", ""issuer"", ""network""]","[""cdefc8-05"", ""cdefc8-01""]",[],False,1.055
+txn-cdefc8143451,PInTrace,noisy,issuer,issuer,"[""issuer"", ""database"", ""auth""]","[""cdefc8-08"", ""cdefc8-07""]","[""cdefc8-07"", ""cdefc8-08""]",True,0.975
+txn-cdefc8143451,Without verification,noisy,issuer,issuer,"[""issuer"", ""auth"", ""validation""]","[""cdefc8-08""]","[""cdefc8-08""]",True,0.933
+txn-cdefc8143451,Direct diagnosis,noisy,issuer,gateway,"[""gateway"", ""issuer"", ""auth""]","[""cdefc8-05"", ""cdefc8-01""]",[],False,0.257
+txn-31895a3ebdda,PInTrace,incomplete,issuer,,"[""issuer"", ""pool"", ""database""]",[],[],False,0.775
+txn-31895a3ebdda,Without verification,incomplete,issuer,issuer,"[""issuer"", ""pool"", ""validation""]",[],[],True,0.753
+txn-31895a3ebdda,Direct diagnosis,incomplete,issuer,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.134
+txn-31895a3ebdda,Conventional RAG,incomplete,issuer,issuer,"[""issuer"", ""pool"", ""validation""]",[],[],True,0.732
+txn-7cb452f9f809,Without verification,transient,issuer,timeout,"[""timeout"", ""issuer"", ""rate""]","[""7cb452-03""]",[],False,1.207
+txn-7cb452f9f809,Direct diagnosis,transient,issuer,timeout,"[""timeout"", ""issuer"", ""auth""]","[""7cb452-03""]",[],False,0.255
+txn-7cb452f9f809,Conventional RAG,transient,issuer,timeout,"[""timeout"", ""issuer"", ""gateway""]","[""7cb452-03""]",[],False,1.17
+txn-7cb452f9f809,PInTrace,transient,issuer,issuer,"[""issuer"", ""timeout"", ""rate""]","[""7cb452-06"", ""7cb452-05""]","[""7cb452-05"", ""7cb452-06""]",True,1.15
+txn-0133cdd9b281,Direct diagnosis,standard,issuer,issuer,"[""issuer"", ""auth"", ""database""]","[""0133cd-04""]","[""0133cd-04""]",True,0.182
+txn-0133cdd9b281,Conventional RAG,standard,issuer,issuer,"[""issuer"", ""timeout"", ""pool""]","[""0133cd-04""]","[""0133cd-04""]",True,0.863
+txn-0133cdd9b281,PInTrace,standard,issuer,issuer,"[""issuer"", ""pool"", ""network""]","[""0133cd-04"", ""0133cd-03""]","[""0133cd-03"", ""0133cd-04""]",True,0.909
+txn-0133cdd9b281,Without verification,standard,issuer,issuer,"[""issuer"", ""network"", ""timeout""]","[""0133cd-04""]","[""0133cd-04""]",True,0.882
+txn-3c1171a752b1,Conventional RAG,noisy,issuer,gateway,"[""gateway"", ""issuer"", ""network""]","[""3c1171-05"", ""3c1171-01""]",[],False,1.053
+txn-3c1171a752b1,PInTrace,noisy,issuer,issuer,"[""issuer"", ""webhook"", ""database""]","[""3c1171-08"", ""3c1171-07""]","[""3c1171-07"", ""3c1171-08""]",True,0.948
+txn-3c1171a752b1,Without verification,noisy,issuer,issuer,"[""issuer"", ""auth"", ""validation""]","[""3c1171-08""]","[""3c1171-08""]",True,0.901
+txn-3c1171a752b1,Direct diagnosis,noisy,issuer,gateway,"[""gateway"", ""issuer"", ""auth""]","[""3c1171-05"", ""3c1171-01""]",[],False,0.248
+txn-0e38079a5d61,PInTrace,incomplete,issuer,,"[""issuer"", ""pool"", ""database""]",[],[],False,0.773
+txn-0e38079a5d61,Without verification,incomplete,issuer,issuer,"[""issuer"", ""pool"", ""validation""]",[],[],True,0.764
+txn-0e38079a5d61,Direct diagnosis,incomplete,issuer,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.134
+txn-0e38079a5d61,Conventional RAG,incomplete,issuer,issuer,"[""issuer"", ""pool"", ""validation""]",[],[],True,0.716
+txn-377ff7c45fab,Without verification,transient,issuer,timeout,"[""timeout"", ""issuer"", ""rate""]","[""377ff7-03""]",[],False,0.989
+txn-377ff7c45fab,Direct diagnosis,transient,issuer,issuer,"[""issuer"", ""timeout"", ""auth""]","[""377ff7-06""]","[""377ff7-06""]",True,0.212
+txn-377ff7c45fab,Conventional RAG,transient,issuer,timeout,"[""timeout"", ""issuer"", ""gateway""]","[""377ff7-03""]",[],False,0.958
+txn-377ff7c45fab,PInTrace,transient,issuer,issuer,"[""issuer"", ""timeout"", ""rate""]","[""377ff7-06"", ""377ff7-05""]","[""377ff7-05"", ""377ff7-06""]",True,1.013
+txn-1cd8f2d8e14e,Direct diagnosis,standard,issuer,issuer,"[""issuer"", ""auth"", ""database""]","[""1cd8f2-04""]","[""1cd8f2-04""]",True,0.171
+txn-1cd8f2d8e14e,Conventional RAG,standard,issuer,issuer,"[""issuer"", ""timeout"", ""pool""]","[""1cd8f2-04""]","[""1cd8f2-04""]",True,0.88
+txn-1cd8f2d8e14e,PInTrace,standard,issuer,issuer,"[""issuer"", ""pool"", ""network""]","[""1cd8f2-04"", ""1cd8f2-03""]","[""1cd8f2-03"", ""1cd8f2-04""]",True,0.986
+txn-1cd8f2d8e14e,Without verification,standard,issuer,issuer,"[""issuer"", ""network"", ""timeout""]","[""1cd8f2-04""]","[""1cd8f2-04""]",True,1.005
+txn-db44e6c8cbc7,Conventional RAG,noisy,issuer,gateway,"[""gateway"", ""issuer"", ""network""]","[""db44e6-05"", ""db44e6-01""]",[],False,1.295
+txn-db44e6c8cbc7,PInTrace,noisy,issuer,issuer,"[""issuer"", ""webhook"", ""database""]","[""db44e6-08"", ""db44e6-07""]","[""db44e6-07"", ""db44e6-08""]",True,1.155
+txn-db44e6c8cbc7,Without verification,noisy,issuer,issuer,"[""issuer"", ""auth"", ""validation""]","[""db44e6-08""]","[""db44e6-08""]",True,1.03
+txn-db44e6c8cbc7,Direct diagnosis,noisy,issuer,gateway,"[""gateway"", ""issuer"", ""auth""]","[""db44e6-05"", ""db44e6-01""]",[],False,0.277
+txn-147b24ece660,PInTrace,incomplete,issuer,,"[""issuer"", ""pool"", ""database""]",[],[],False,0.814
+txn-147b24ece660,Without verification,incomplete,issuer,issuer,"[""issuer"", ""pool"", ""validation""]",[],[],True,0.739
+txn-147b24ece660,Direct diagnosis,incomplete,issuer,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.132
+txn-147b24ece660,Conventional RAG,incomplete,issuer,issuer,"[""issuer"", ""pool"", ""validation""]",[],[],True,0.719
+txn-b2e394b89bc9,Without verification,transient,issuer,timeout,"[""timeout"", ""issuer"", ""rate""]","[""b2e394-03""]",[],False,1.001
+txn-b2e394b89bc9,Direct diagnosis,transient,issuer,timeout,"[""timeout"", ""issuer"", ""auth""]","[""b2e394-03""]",[],False,0.215
+txn-b2e394b89bc9,Conventional RAG,transient,issuer,timeout,"[""timeout"", ""issuer"", ""gateway""]","[""b2e394-03""]",[],False,0.977
+txn-b2e394b89bc9,PInTrace,transient,issuer,issuer,"[""issuer"", ""timeout"", ""rate""]","[""b2e394-06"", ""b2e394-05""]","[""b2e394-05"", ""b2e394-06""]",True,1.017
+txn-5a7f73ba96af,Direct diagnosis,standard,idempotency,idempotency,"[""idempotency"", ""auth"", ""database""]","[""5a7f73-05""]","[""5a7f73-05""]",True,0.206
+txn-5a7f73ba96af,Conventional RAG,standard,idempotency,idempotency,"[""idempotency"", ""timeout"", ""network""]","[""5a7f73-05""]","[""5a7f73-05""]",True,0.898
+txn-5a7f73ba96af,PInTrace,standard,idempotency,idempotency,"[""idempotency"", ""timeout"", ""rate""]","[""5a7f73-05"", ""5a7f73-04""]","[""5a7f73-04"", ""5a7f73-05""]",True,0.926
+txn-5a7f73ba96af,Without verification,standard,idempotency,idempotency,"[""idempotency"", ""timeout"", ""rate""]","[""5a7f73-05""]","[""5a7f73-05""]",True,0.903
+txn-175b1ba23dd1,Conventional RAG,noisy,idempotency,gateway,"[""gateway"", ""idempotency"", ""timeout""]","[""175b1b-05"", ""175b1b-01""]",[],False,1.09
+txn-175b1ba23dd1,PInTrace,noisy,idempotency,idempotency,"[""idempotency"", ""auth"", ""network""]","[""175b1b-09"", ""175b1b-08""]","[""175b1b-08"", ""175b1b-09""]",True,1.034
+txn-175b1ba23dd1,Without verification,noisy,idempotency,idempotency,"[""idempotency"", ""auth"", ""network""]","[""175b1b-09""]","[""175b1b-09""]",True,0.993
+txn-175b1ba23dd1,Direct diagnosis,noisy,idempotency,gateway,"[""gateway"", ""idempotency"", ""auth""]","[""175b1b-05"", ""175b1b-01""]",[],False,0.293
+txn-01ff46a28e7d,PInTrace,incomplete,idempotency,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.832
+txn-01ff46a28e7d,Without verification,incomplete,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.785
+txn-01ff46a28e7d,Direct diagnosis,incomplete,idempotency,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.159
+txn-01ff46a28e7d,Conventional RAG,incomplete,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.773
+txn-d897e675127e,Without verification,transient,idempotency,timeout,"[""timeout"", ""network"", ""rate""]","[""d897e6-03""]",[],False,1.036
+txn-d897e675127e,Direct diagnosis,transient,idempotency,timeout,"[""timeout"", ""idempotency"", ""auth""]","[""d897e6-03""]",[],False,0.241
+txn-d897e675127e,Conventional RAG,transient,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]","[""d897e6-03""]",[],False,1.003
+txn-d897e675127e,PInTrace,transient,idempotency,idempotency,"[""idempotency"", ""timeout"", ""network""]","[""d897e6-07"", ""d897e6-06""]","[""d897e6-06"", ""d897e6-07""]",True,1.062
+txn-a93457a0f337,Direct diagnosis,standard,idempotency,idempotency,"[""idempotency"", ""auth"", ""database""]","[""a93457-05""]","[""a93457-05""]",True,0.192
+txn-a93457a0f337,Conventional RAG,standard,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.881
+txn-a93457a0f337,PInTrace,standard,idempotency,idempotency,"[""idempotency"", ""timeout"", ""network""]","[""a93457-05"", ""a93457-04""]","[""a93457-04"", ""a93457-05""]",True,0.932
+txn-a93457a0f337,Without verification,standard,idempotency,timeout,"[""timeout"", ""network"", ""idempotency""]",[],[],False,0.894
+txn-d28159eab33c,Conventional RAG,noisy,idempotency,gateway,"[""gateway"", ""idempotency"", ""timeout""]","[""d28159-05"", ""d28159-01""]",[],False,1.09
+txn-d28159eab33c,PInTrace,noisy,idempotency,idempotency,"[""idempotency"", ""auth"", ""network""]","[""d28159-09"", ""d28159-08""]","[""d28159-08"", ""d28159-09""]",True,1.027
+txn-d28159eab33c,Without verification,noisy,idempotency,idempotency,"[""idempotency"", ""auth"", ""network""]","[""d28159-09""]","[""d28159-09""]",True,1.0
+txn-d28159eab33c,Direct diagnosis,noisy,idempotency,gateway,"[""gateway"", ""idempotency"", ""auth""]","[""d28159-05"", ""d28159-01""]",[],False,0.288
+txn-b4fbca276a14,PInTrace,incomplete,idempotency,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.837
+txn-b4fbca276a14,Without verification,incomplete,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.822
+txn-b4fbca276a14,Direct diagnosis,incomplete,idempotency,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.158
+txn-b4fbca276a14,Conventional RAG,incomplete,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.771
+txn-d1f07bc2433c,Without verification,transient,idempotency,timeout,"[""timeout"", ""network"", ""rate""]","[""d1f07b-03""]",[],False,1.041
+txn-d1f07bc2433c,Direct diagnosis,transient,idempotency,timeout,"[""timeout"", ""idempotency"", ""auth""]","[""d1f07b-03""]",[],False,0.244
+txn-d1f07bc2433c,Conventional RAG,transient,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]","[""d1f07b-03""]",[],False,1.008
+txn-d1f07bc2433c,PInTrace,transient,idempotency,idempotency,"[""idempotency"", ""timeout"", ""network""]","[""d1f07b-07"", ""d1f07b-06""]","[""d1f07b-06"", ""d1f07b-07""]",True,1.08
+txn-2b26131826a7,Direct diagnosis,standard,idempotency,idempotency,"[""idempotency"", ""auth"", ""database""]","[""2b2613-05""]","[""2b2613-05""]",True,0.197
+txn-2b26131826a7,Conventional RAG,standard,idempotency,idempotency,"[""idempotency"", ""timeout"", ""network""]","[""2b2613-05""]","[""2b2613-05""]",True,0.895
+txn-2b26131826a7,PInTrace,standard,idempotency,idempotency,"[""idempotency"", ""timeout"", ""rate""]","[""2b2613-05"", ""2b2613-04""]","[""2b2613-04"", ""2b2613-05""]",True,0.928
+txn-2b26131826a7,Without verification,standard,idempotency,idempotency,"[""idempotency"", ""timeout"", ""rate""]","[""2b2613-05""]","[""2b2613-05""]",True,0.893
+txn-870dc2594e31,Conventional RAG,noisy,idempotency,gateway,"[""gateway"", ""idempotency"", ""timeout""]","[""870dc2-05"", ""870dc2-01""]",[],False,1.097
+txn-870dc2594e31,PInTrace,noisy,idempotency,idempotency,"[""idempotency"", ""auth"", ""network""]","[""870dc2-09"", ""870dc2-08""]","[""870dc2-08"", ""870dc2-09""]",True,1.038
+txn-870dc2594e31,Without verification,noisy,idempotency,idempotency,"[""idempotency"", ""auth"", ""network""]","[""870dc2-09""]","[""870dc2-09""]",True,0.992
+txn-870dc2594e31,Direct diagnosis,noisy,idempotency,gateway,"[""gateway"", ""idempotency"", ""auth""]","[""870dc2-05"", ""870dc2-01""]",[],False,0.283
+txn-d5235f92f5cb,PInTrace,incomplete,idempotency,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.84
+txn-d5235f92f5cb,Without verification,incomplete,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.793
+txn-d5235f92f5cb,Direct diagnosis,incomplete,idempotency,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.157
+txn-d5235f92f5cb,Conventional RAG,incomplete,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.759
+txn-763a8fd1a660,Without verification,transient,idempotency,timeout,"[""timeout"", ""network"", ""rate""]","[""763a8f-03""]",[],False,1.034
+txn-763a8fd1a660,Direct diagnosis,transient,idempotency,timeout,"[""timeout"", ""idempotency"", ""auth""]","[""763a8f-03""]",[],False,0.242
+txn-763a8fd1a660,Conventional RAG,transient,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]","[""763a8f-03""]",[],False,0.999
+txn-763a8fd1a660,PInTrace,transient,idempotency,idempotency,"[""idempotency"", ""timeout"", ""network""]","[""763a8f-07"", ""763a8f-06""]","[""763a8f-06"", ""763a8f-07""]",True,1.051
+txn-9a43d09cbb51,Direct diagnosis,standard,idempotency,idempotency,"[""idempotency"", ""auth"", ""database""]","[""9a43d0-05""]","[""9a43d0-05""]",True,0.194
+txn-9a43d09cbb51,Conventional RAG,standard,idempotency,idempotency,"[""idempotency"", ""timeout"", ""network""]","[""9a43d0-05""]","[""9a43d0-05""]",True,0.892
+txn-9a43d09cbb51,PInTrace,standard,idempotency,idempotency,"[""idempotency"", ""timeout"", ""rate""]","[""9a43d0-05"", ""9a43d0-04""]","[""9a43d0-04"", ""9a43d0-05""]",True,0.931
+txn-9a43d09cbb51,Without verification,standard,idempotency,idempotency,"[""idempotency"", ""timeout"", ""rate""]","[""9a43d0-05""]","[""9a43d0-05""]",True,0.895
+txn-654b9873ea63,Conventional RAG,noisy,idempotency,gateway,"[""gateway"", ""timeout"", ""network""]","[""654b98-05"", ""654b98-01""]",[],False,1.093
+txn-654b9873ea63,PInTrace,noisy,idempotency,idempotency,"[""idempotency"", ""database"", ""network""]","[""654b98-09"", ""654b98-08""]","[""654b98-08"", ""654b98-09""]",True,1.037
+txn-654b9873ea63,Without verification,noisy,idempotency,network,"[""network"", ""idempotency"", ""timeout""]",[],[],False,0.993
+txn-654b9873ea63,Direct diagnosis,noisy,idempotency,gateway,"[""gateway"", ""idempotency"", ""auth""]","[""654b98-05"", ""654b98-01""]",[],False,0.288
+txn-81e9a63f0ac3,PInTrace,incomplete,idempotency,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.837
+txn-81e9a63f0ac3,Without verification,incomplete,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.784
+txn-81e9a63f0ac3,Direct diagnosis,incomplete,idempotency,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.157
+txn-81e9a63f0ac3,Conventional RAG,incomplete,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.775
+txn-03ed8a355af2,Without verification,transient,idempotency,timeout,"[""timeout"", ""idempotency"", ""rate""]","[""03ed8a-03""]",[],False,1.027
+txn-03ed8a355af2,Direct diagnosis,transient,idempotency,idempotency,"[""idempotency"", ""timeout"", ""auth""]","[""03ed8a-07""]","[""03ed8a-07""]",True,0.245
+txn-03ed8a355af2,Conventional RAG,transient,idempotency,timeout,"[""timeout"", ""idempotency"", ""rate""]","[""03ed8a-03""]",[],False,1.007
+txn-03ed8a355af2,PInTrace,transient,idempotency,idempotency,"[""idempotency"", ""timeout"", ""rate""]","[""03ed8a-07"", ""03ed8a-06""]","[""03ed8a-06"", ""03ed8a-07""]",True,1.053
+txn-928a0d9001eb,Direct diagnosis,standard,idempotency,idempotency,"[""idempotency"", ""auth"", ""database""]","[""928a0d-05""]","[""928a0d-05""]",True,0.194
+txn-928a0d9001eb,Conventional RAG,standard,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.874
+txn-928a0d9001eb,PInTrace,standard,idempotency,idempotency,"[""idempotency"", ""timeout"", ""network""]","[""928a0d-05"", ""928a0d-04""]","[""928a0d-04"", ""928a0d-05""]",True,0.932
+txn-928a0d9001eb,Without verification,standard,idempotency,timeout,"[""timeout"", ""network"", ""idempotency""]",[],[],False,0.884
+txn-be8958207dd1,Conventional RAG,noisy,idempotency,gateway,"[""gateway"", ""idempotency"", ""timeout""]","[""be8958-05"", ""be8958-01""]",[],False,1.106
+txn-be8958207dd1,PInTrace,noisy,idempotency,idempotency,"[""idempotency"", ""auth"", ""network""]","[""be8958-09"", ""be8958-08""]","[""be8958-08"", ""be8958-09""]",True,1.033
+txn-be8958207dd1,Without verification,noisy,idempotency,idempotency,"[""idempotency"", ""auth"", ""network""]","[""be8958-09""]","[""be8958-09""]",True,0.997
+txn-be8958207dd1,Direct diagnosis,noisy,idempotency,gateway,"[""gateway"", ""idempotency"", ""auth""]","[""be8958-05"", ""be8958-01""]",[],False,0.288
+txn-e6cd0bad0d02,PInTrace,incomplete,idempotency,,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.83
+txn-e6cd0bad0d02,Without verification,incomplete,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.792
+txn-e6cd0bad0d02,Direct diagnosis,incomplete,idempotency,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.158
+txn-e6cd0bad0d02,Conventional RAG,incomplete,idempotency,timeout,"[""timeout"", ""network"", ""gateway""]",[],[],False,0.772
+txn-b6df112d9d11,Without verification,transient,idempotency,timeout,"[""timeout"", ""idempotency"", ""rate""]","[""b6df11-03""]",[],False,1.023
+txn-b6df112d9d11,Direct diagnosis,transient,idempotency,idempotency,"[""idempotency"", ""timeout"", ""auth""]","[""b6df11-07""]","[""b6df11-07""]",True,0.25
+txn-b6df112d9d11,Conventional RAG,transient,idempotency,timeout,"[""timeout"", ""idempotency"", ""rate""]","[""b6df11-03""]",[],False,1.004
+txn-b6df112d9d11,PInTrace,transient,idempotency,idempotency,"[""idempotency"", ""timeout"", ""rate""]","[""b6df11-07"", ""b6df11-06""]","[""b6df11-06"", ""b6df11-07""]",True,1.051
+txn-62b2c38dbe31,Direct diagnosis,standard,webhook,webhook,"[""webhook"", ""auth"", ""database""]","[""62b2c3-06""]","[""62b2c3-06""]",True,0.213
+txn-62b2c38dbe31,Conventional RAG,standard,webhook,webhook,"[""webhook"", ""database"", ""signature""]","[""62b2c3-06""]","[""62b2c3-06""]",True,0.883
+txn-62b2c38dbe31,PInTrace,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""62b2c3-06"", ""62b2c3-05""]","[""62b2c3-05"", ""62b2c3-06""]",True,0.94
+txn-62b2c38dbe31,Without verification,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""62b2c3-06""]","[""62b2c3-06""]",True,0.897
+txn-0ad7173beda4,Conventional RAG,noisy,webhook,gateway,"[""gateway"", ""webhook"", ""auth""]","[""0ad717-09"", ""0ad717-05"", ""0ad717-01""]",[],False,1.209
+txn-0ad7173beda4,PInTrace,noisy,webhook,webhook,"[""webhook"", ""database"", ""auth""]","[""0ad717-12"", ""0ad717-11""]","[""0ad717-11"", ""0ad717-12""]",True,1.081
+txn-0ad7173beda4,Without verification,noisy,webhook,webhook,"[""webhook"", ""auth"", ""database""]","[""0ad717-12""]","[""0ad717-12""]",True,1.042
+txn-0ad7173beda4,Direct diagnosis,noisy,webhook,gateway,"[""gateway"", ""webhook"", ""auth""]","[""0ad717-09"", ""0ad717-05"", ""0ad717-01""]",[],False,0.345
+txn-dc36659ba9df,PInTrace,incomplete,webhook,,"[""webhook"", ""signature"", ""database""]",[],[],False,0.844
+txn-dc36659ba9df,Without verification,incomplete,webhook,webhook,"[""webhook"", ""signature"", ""database""]",[],[],True,0.819
+txn-dc36659ba9df,Direct diagnosis,incomplete,webhook,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.176
+txn-dc36659ba9df,Conventional RAG,incomplete,webhook,webhook,"[""webhook"", ""signature"", ""database""]",[],[],True,0.772
+txn-7b556f35f0bb,Without verification,transient,webhook,timeout,"[""timeout"", ""webhook"", ""auth""]","[""7b556f-03""]",[],False,1.128
+txn-7b556f35f0bb,Direct diagnosis,transient,webhook,timeout,"[""timeout"", ""webhook"", ""auth""]","[""7b556f-03""]",[],False,0.261
+txn-7b556f35f0bb,Conventional RAG,transient,webhook,timeout,"[""timeout"", ""webhook"", ""auth""]","[""7b556f-03""]",[],False,1.074
+txn-7b556f35f0bb,PInTrace,transient,webhook,webhook,"[""webhook"", ""database"", ""timeout""]","[""7b556f-08"", ""7b556f-07""]","[""7b556f-07"", ""7b556f-08""]",True,1.104
+txn-142f0236beb7,Direct diagnosis,standard,webhook,webhook,"[""webhook"", ""auth"", ""database""]","[""142f02-06""]","[""142f02-06""]",True,0.21
+txn-142f0236beb7,Conventional RAG,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""142f02-06""]","[""142f02-06""]",True,0.897
+txn-142f0236beb7,PInTrace,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""142f02-06"", ""142f02-05""]","[""142f02-05"", ""142f02-06""]",True,0.948
+txn-142f0236beb7,Without verification,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""142f02-06""]","[""142f02-06""]",True,0.906
+txn-a8b58187afc1,Conventional RAG,noisy,webhook,gateway,"[""gateway"", ""webhook"", ""auth""]","[""a8b581-09"", ""a8b581-05"", ""a8b581-01""]",[],False,1.184
+txn-a8b58187afc1,PInTrace,noisy,webhook,webhook,"[""webhook"", ""database"", ""auth""]","[""a8b581-12"", ""a8b581-11""]","[""a8b581-11"", ""a8b581-12""]",True,1.088
+txn-a8b58187afc1,Without verification,noisy,webhook,webhook,"[""webhook"", ""auth"", ""database""]","[""a8b581-12""]","[""a8b581-12""]",True,1.045
+txn-a8b58187afc1,Direct diagnosis,noisy,webhook,gateway,"[""gateway"", ""webhook"", ""auth""]","[""a8b581-09"", ""a8b581-05"", ""a8b581-01""]",[],False,0.353
+txn-868d4770a1e8,PInTrace,incomplete,webhook,,"[""webhook"", ""signature"", ""database""]",[],[],False,0.841
+txn-868d4770a1e8,Without verification,incomplete,webhook,webhook,"[""webhook"", ""signature"", ""database""]",[],[],True,0.806
+txn-868d4770a1e8,Direct diagnosis,incomplete,webhook,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.175
+txn-868d4770a1e8,Conventional RAG,incomplete,webhook,webhook,"[""webhook"", ""signature"", ""database""]",[],[],True,0.797
+txn-a83e8e9a0d48,Without verification,transient,webhook,webhook,"[""webhook"", ""timeout"", ""auth""]","[""a83e8e-08""]","[""a83e8e-08""]",True,1.047
+txn-a83e8e9a0d48,Direct diagnosis,transient,webhook,webhook,"[""webhook"", ""timeout"", ""auth""]","[""a83e8e-08""]","[""a83e8e-08""]",True,0.266
+txn-a83e8e9a0d48,Conventional RAG,transient,webhook,webhook,"[""webhook"", ""timeout"", ""auth""]","[""a83e8e-08""]","[""a83e8e-08""]",True,1.031
+txn-a83e8e9a0d48,PInTrace,transient,webhook,webhook,"[""webhook"", ""database"", ""timeout""]","[""a83e8e-08"", ""a83e8e-07""]","[""a83e8e-07"", ""a83e8e-08""]",True,1.092
+txn-01cf627bffe1,Direct diagnosis,standard,webhook,webhook,"[""webhook"", ""auth"", ""database""]","[""01cf62-06""]","[""01cf62-06""]",True,0.215
+txn-01cf627bffe1,Conventional RAG,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""01cf62-06""]","[""01cf62-06""]",True,0.893
+txn-01cf627bffe1,PInTrace,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""01cf62-06"", ""01cf62-05""]","[""01cf62-05"", ""01cf62-06""]",True,0.95
+txn-01cf627bffe1,Without verification,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""01cf62-06""]","[""01cf62-06""]",True,0.901
+txn-5b7c909d05d8,Conventional RAG,noisy,webhook,gateway,"[""gateway"", ""webhook"", ""auth""]","[""5b7c90-09"", ""5b7c90-05"", ""5b7c90-01""]",[],False,1.198
+txn-5b7c909d05d8,PInTrace,noisy,webhook,webhook,"[""webhook"", ""database"", ""auth""]","[""5b7c90-12"", ""5b7c90-11""]","[""5b7c90-11"", ""5b7c90-12""]",True,1.075
+txn-5b7c909d05d8,Without verification,noisy,webhook,webhook,"[""webhook"", ""auth"", ""database""]","[""5b7c90-12""]","[""5b7c90-12""]",True,1.056
+txn-5b7c909d05d8,Direct diagnosis,noisy,webhook,gateway,"[""gateway"", ""webhook"", ""auth""]","[""5b7c90-09"", ""5b7c90-05"", ""5b7c90-01""]",[],False,0.343
+txn-9bfd65717c5f,PInTrace,incomplete,webhook,,"[""webhook"", ""signature"", ""database""]",[],[],False,0.843
+txn-9bfd65717c5f,Without verification,incomplete,webhook,webhook,"[""webhook"", ""signature"", ""database""]",[],[],True,0.816
+txn-9bfd65717c5f,Direct diagnosis,incomplete,webhook,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.174
+txn-9bfd65717c5f,Conventional RAG,incomplete,webhook,webhook,"[""webhook"", ""signature"", ""database""]",[],[],True,0.781
+txn-682826f30f0b,Without verification,transient,webhook,webhook,"[""webhook"", ""timeout"", ""auth""]","[""682826-08""]","[""682826-08""]",True,1.062
+txn-682826f30f0b,Direct diagnosis,transient,webhook,webhook,"[""webhook"", ""timeout"", ""auth""]","[""682826-08""]","[""682826-08""]",True,0.254
+txn-682826f30f0b,Conventional RAG,transient,webhook,webhook,"[""webhook"", ""timeout"", ""auth""]","[""682826-08""]","[""682826-08""]",True,1.051
+txn-682826f30f0b,PInTrace,transient,webhook,webhook,"[""webhook"", ""database"", ""timeout""]","[""682826-08"", ""682826-07""]","[""682826-07"", ""682826-08""]",True,1.09
+txn-ba82846cb045,Direct diagnosis,standard,webhook,webhook,"[""webhook"", ""auth"", ""database""]","[""ba8284-06""]","[""ba8284-06""]",True,0.216
+txn-ba82846cb045,Conventional RAG,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""ba8284-06""]","[""ba8284-06""]",True,0.904
+txn-ba82846cb045,PInTrace,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""ba8284-06"", ""ba8284-05""]","[""ba8284-05"", ""ba8284-06""]",True,0.937
+txn-ba82846cb045,Without verification,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""ba8284-06""]","[""ba8284-06""]",True,0.906
+txn-a1a60b46adec,Conventional RAG,noisy,webhook,gateway,"[""gateway"", ""webhook"", ""auth""]","[""a1a60b-09"", ""a1a60b-05"", ""a1a60b-01""]",[],False,1.215
+txn-a1a60b46adec,PInTrace,noisy,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""a1a60b-12"", ""a1a60b-11""]","[""a1a60b-11"", ""a1a60b-12""]",True,1.094
+txn-a1a60b46adec,Without verification,noisy,webhook,webhook,"[""webhook"", ""auth"", ""signature""]","[""a1a60b-12""]","[""a1a60b-12""]",True,1.047
+txn-a1a60b46adec,Direct diagnosis,noisy,webhook,gateway,"[""gateway"", ""webhook"", ""auth""]","[""a1a60b-09"", ""a1a60b-05"", ""a1a60b-01""]",[],False,0.344
+txn-352bdbd76923,PInTrace,incomplete,webhook,,"[""webhook"", ""signature"", ""database""]",[],[],False,0.865
+txn-352bdbd76923,Without verification,incomplete,webhook,webhook,"[""webhook"", ""signature"", ""database""]",[],[],True,0.808
+txn-352bdbd76923,Direct diagnosis,incomplete,webhook,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.176
+txn-352bdbd76923,Conventional RAG,incomplete,webhook,webhook,"[""webhook"", ""signature"", ""database""]",[],[],True,0.788
+txn-4960f5d7e2fd,Without verification,transient,webhook,webhook,"[""webhook"", ""timeout"", ""auth""]","[""4960f5-08""]","[""4960f5-08""]",True,1.055
+txn-4960f5d7e2fd,Direct diagnosis,transient,webhook,webhook,"[""webhook"", ""timeout"", ""auth""]","[""4960f5-08""]","[""4960f5-08""]",True,0.255
+txn-4960f5d7e2fd,Conventional RAG,transient,webhook,webhook,"[""webhook"", ""timeout"", ""auth""]","[""4960f5-08""]","[""4960f5-08""]",True,1.04
+txn-4960f5d7e2fd,PInTrace,transient,webhook,webhook,"[""webhook"", ""database"", ""timeout""]","[""4960f5-08"", ""4960f5-07""]","[""4960f5-07"", ""4960f5-08""]",True,1.1
+txn-2fc14ce48c7d,Direct diagnosis,standard,webhook,webhook,"[""webhook"", ""auth"", ""database""]","[""2fc14c-06""]","[""2fc14c-06""]",True,0.21
+txn-2fc14ce48c7d,Conventional RAG,standard,webhook,webhook,"[""webhook"", ""database"", ""signature""]","[""2fc14c-06""]","[""2fc14c-06""]",True,0.881
+txn-2fc14ce48c7d,PInTrace,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""2fc14c-06"", ""2fc14c-05""]","[""2fc14c-05"", ""2fc14c-06""]",True,0.933
+txn-2fc14ce48c7d,Without verification,standard,webhook,webhook,"[""webhook"", ""signature"", ""database""]","[""2fc14c-06""]","[""2fc14c-06""]",True,0.893
+txn-a32eb2bec49f,Conventional RAG,noisy,webhook,gateway,"[""gateway"", ""webhook"", ""auth""]","[""a32eb2-09"", ""a32eb2-05"", ""a32eb2-01""]",[],False,1.194
+txn-a32eb2bec49f,PInTrace,noisy,webhook,webhook,"[""webhook"", ""database"", ""auth""]","[""a32eb2-12"", ""a32eb2-11""]","[""a32eb2-11"", ""a32eb2-12""]",True,1.089
+txn-a32eb2bec49f,Without verification,noisy,webhook,webhook,"[""webhook"", ""auth"", ""database""]","[""a32eb2-12""]","[""a32eb2-12""]",True,1.055
+txn-a32eb2bec49f,Direct diagnosis,noisy,webhook,gateway,"[""gateway"", ""webhook"", ""auth""]","[""a32eb2-09"", ""a32eb2-05"", ""a32eb2-01""]",[],False,0.341
+txn-c39fbf5c8eed,PInTrace,incomplete,webhook,,"[""webhook"", ""signature"", ""database""]",[],[],False,0.872
+txn-c39fbf5c8eed,Without verification,incomplete,webhook,webhook,"[""webhook"", ""signature"", ""database""]",[],[],True,0.808
+txn-c39fbf5c8eed,Direct diagnosis,incomplete,webhook,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.174
+txn-c39fbf5c8eed,Conventional RAG,incomplete,webhook,webhook,"[""webhook"", ""signature"", ""database""]",[],[],True,0.778
+txn-6ce33ed6ff1a,Without verification,transient,webhook,timeout,"[""timeout"", ""webhook"", ""auth""]","[""6ce33e-03""]",[],False,1.084
+txn-6ce33ed6ff1a,Direct diagnosis,transient,webhook,timeout,"[""timeout"", ""webhook"", ""auth""]","[""6ce33e-03""]",[],False,0.259
+txn-6ce33ed6ff1a,Conventional RAG,transient,webhook,timeout,"[""timeout"", ""webhook"", ""auth""]","[""6ce33e-03""]",[],False,1.045
+txn-6ce33ed6ff1a,PInTrace,transient,webhook,webhook,"[""webhook"", ""database"", ""timeout""]","[""6ce33e-08"", ""6ce33e-07""]","[""6ce33e-07"", ""6ce33e-08""]",True,1.114
+txn-1b9fc7608387,Direct diagnosis,standard,signature,signature,"[""signature"", ""auth"", ""database""]","[""1b9fc7-06""]","[""1b9fc7-06""]",True,0.211
+txn-1b9fc7608387,Conventional RAG,standard,signature,signature,"[""signature"", ""webhook"", ""database""]","[""1b9fc7-06""]","[""1b9fc7-06""]",True,0.871
+txn-1b9fc7608387,PInTrace,standard,signature,signature,"[""signature"", ""webhook"", ""pool""]","[""1b9fc7-06"", ""1b9fc7-05""]","[""1b9fc7-05"", ""1b9fc7-06""]",True,0.926
+txn-1b9fc7608387,Without verification,standard,signature,signature,"[""signature"", ""webhook"", ""pool""]","[""1b9fc7-06""]","[""1b9fc7-06""]",True,0.886
+txn-5b9f5504a5dd,Conventional RAG,noisy,signature,gateway,"[""gateway"", ""signature"", ""webhook""]","[""5b9f55-09"", ""5b9f55-05"", ""5b9f55-01""]",[],False,1.309
+txn-5b9f5504a5dd,PInTrace,noisy,signature,signature,"[""signature"", ""webhook"", ""database""]","[""5b9f55-12"", ""5b9f55-11""]","[""5b9f55-11"", ""5b9f55-12""]",True,1.105
+txn-5b9f5504a5dd,Without verification,noisy,signature,signature,"[""signature"", ""webhook"", ""auth""]","[""5b9f55-12""]","[""5b9f55-12""]",True,1.037
+txn-5b9f5504a5dd,Direct diagnosis,noisy,signature,gateway,"[""gateway"", ""signature"", ""auth""]","[""5b9f55-09"", ""5b9f55-05"", ""5b9f55-01""]",[],False,0.343
+txn-d80d10541d3f,PInTrace,incomplete,signature,,"[""webhook"", ""signature"", ""database""]",[],[],False,0.856
+txn-d80d10541d3f,Without verification,incomplete,signature,webhook,"[""webhook"", ""signature"", ""database""]",[],[],False,0.821
+txn-d80d10541d3f,Direct diagnosis,incomplete,signature,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.179
+txn-d80d10541d3f,Conventional RAG,incomplete,signature,webhook,"[""webhook"", ""signature"", ""database""]",[],[],False,0.788
+txn-e6b5b3362773,Without verification,transient,signature,timeout,"[""timeout"", ""signature"", ""webhook""]","[""e6b5b3-03""]",[],False,1.061
+txn-e6b5b3362773,Direct diagnosis,transient,signature,signature,"[""signature"", ""timeout"", ""auth""]","[""e6b5b3-08""]","[""e6b5b3-08""]",True,0.253
+txn-e6b5b3362773,Conventional RAG,transient,signature,timeout,"[""timeout"", ""signature"", ""webhook""]","[""e6b5b3-03""]",[],False,1.038
+txn-e6b5b3362773,PInTrace,transient,signature,signature,"[""signature"", ""webhook"", ""database""]","[""e6b5b3-08"", ""e6b5b3-07""]","[""e6b5b3-07"", ""e6b5b3-08""]",True,1.085
+txn-08277beac345,Direct diagnosis,standard,signature,signature,"[""signature"", ""auth"", ""database""]","[""08277b-06""]","[""08277b-06""]",True,0.205
+txn-08277beac345,Conventional RAG,standard,signature,signature,"[""signature"", ""webhook"", ""database""]","[""08277b-06""]","[""08277b-06""]",True,0.922
+txn-08277beac345,PInTrace,standard,signature,signature,"[""signature"", ""webhook"", ""pool""]","[""08277b-06"", ""08277b-05""]","[""08277b-05"", ""08277b-06""]",True,0.927
+txn-08277beac345,Without verification,standard,signature,signature,"[""signature"", ""webhook"", ""pool""]","[""08277b-06""]","[""08277b-06""]",True,0.896
+txn-e8c26628ac93,Conventional RAG,noisy,signature,gateway,"[""gateway"", ""signature"", ""webhook""]","[""e8c266-09"", ""e8c266-05"", ""e8c266-01""]",[],False,1.174
+txn-e8c26628ac93,PInTrace,noisy,signature,signature,"[""signature"", ""webhook"", ""database""]","[""e8c266-12"", ""e8c266-11""]","[""e8c266-11"", ""e8c266-12""]",True,1.089
+txn-e8c26628ac93,Without verification,noisy,signature,signature,"[""signature"", ""webhook"", ""auth""]","[""e8c266-12""]","[""e8c266-12""]",True,1.145
+txn-e8c26628ac93,Direct diagnosis,noisy,signature,gateway,"[""gateway"", ""signature"", ""auth""]","[""e8c266-09"", ""e8c266-05"", ""e8c266-01""]",[],False,0.354
+txn-c167eb6c1acc,PInTrace,incomplete,signature,,"[""webhook"", ""signature"", ""database""]",[],[],False,0.953
+txn-c167eb6c1acc,Without verification,incomplete,signature,webhook,"[""webhook"", ""signature"", ""database""]",[],[],False,0.841
+txn-c167eb6c1acc,Direct diagnosis,incomplete,signature,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.229
+txn-c167eb6c1acc,Conventional RAG,incomplete,signature,webhook,"[""webhook"", ""signature"", ""database""]",[],[],False,0.791
+txn-23aa875fd5a9,Without verification,transient,signature,timeout,"[""timeout"", ""signature"", ""webhook""]","[""23aa87-03""]",[],False,1.112
+txn-23aa875fd5a9,Direct diagnosis,transient,signature,signature,"[""signature"", ""timeout"", ""auth""]","[""23aa87-08""]","[""23aa87-08""]",True,0.266
+txn-23aa875fd5a9,Conventional RAG,transient,signature,timeout,"[""timeout"", ""signature"", ""webhook""]","[""23aa87-03""]",[],False,1.062
+txn-23aa875fd5a9,PInTrace,transient,signature,signature,"[""signature"", ""webhook"", ""database""]","[""23aa87-08"", ""23aa87-07""]","[""23aa87-07"", ""23aa87-08""]",True,1.113
+txn-296db47a99c9,Direct diagnosis,standard,signature,signature,"[""signature"", ""auth"", ""database""]","[""296db4-06""]","[""296db4-06""]",True,0.21
+txn-296db47a99c9,Conventional RAG,standard,signature,signature,"[""signature"", ""webhook"", ""database""]","[""296db4-06""]","[""296db4-06""]",True,0.882
+txn-296db47a99c9,PInTrace,standard,signature,signature,"[""signature"", ""webhook"", ""pool""]","[""296db4-06"", ""296db4-05""]","[""296db4-05"", ""296db4-06""]",True,0.977
+txn-296db47a99c9,Without verification,standard,signature,signature,"[""signature"", ""webhook"", ""pool""]","[""296db4-06""]","[""296db4-06""]",True,0.916
+txn-0594dac12538,Conventional RAG,noisy,signature,gateway,"[""gateway"", ""signature"", ""webhook""]","[""0594da-09"", ""0594da-05"", ""0594da-01""]",[],False,1.197
+txn-0594dac12538,PInTrace,noisy,signature,signature,"[""signature"", ""webhook"", ""database""]","[""0594da-12"", ""0594da-11""]","[""0594da-11"", ""0594da-12""]",True,1.106
+txn-0594dac12538,Without verification,noisy,signature,signature,"[""signature"", ""webhook"", ""auth""]","[""0594da-12""]","[""0594da-12""]",True,1.064
+txn-0594dac12538,Direct diagnosis,noisy,signature,gateway,"[""gateway"", ""signature"", ""auth""]","[""0594da-09"", ""0594da-05"", ""0594da-01""]",[],False,0.341
+txn-1f8147f0e17e,PInTrace,incomplete,signature,,"[""webhook"", ""signature"", ""database""]",[],[],False,0.855
+txn-1f8147f0e17e,Without verification,incomplete,signature,webhook,"[""webhook"", ""signature"", ""database""]",[],[],False,0.816
+txn-1f8147f0e17e,Direct diagnosis,incomplete,signature,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.179
+txn-1f8147f0e17e,Conventional RAG,incomplete,signature,webhook,"[""webhook"", ""signature"", ""database""]",[],[],False,1.919
+txn-cd6eaeb6ce87,Without verification,transient,signature,timeout,"[""timeout"", ""signature"", ""webhook""]","[""cd6eae-03""]",[],False,1.213
+txn-cd6eaeb6ce87,Direct diagnosis,transient,signature,signature,"[""signature"", ""timeout"", ""auth""]","[""cd6eae-08""]","[""cd6eae-08""]",True,0.27
+txn-cd6eaeb6ce87,Conventional RAG,transient,signature,timeout,"[""timeout"", ""signature"", ""webhook""]","[""cd6eae-03""]",[],False,1.092
+txn-cd6eaeb6ce87,PInTrace,transient,signature,signature,"[""signature"", ""webhook"", ""database""]","[""cd6eae-08"", ""cd6eae-07""]","[""cd6eae-07"", ""cd6eae-08""]",True,1.155
+txn-43c75783b05f,Direct diagnosis,standard,signature,signature,"[""signature"", ""auth"", ""database""]","[""43c757-06""]","[""43c757-06""]",True,0.215
+txn-43c75783b05f,Conventional RAG,standard,signature,signature,"[""signature"", ""webhook"", ""database""]","[""43c757-06""]","[""43c757-06""]",True,0.891
+txn-43c75783b05f,PInTrace,standard,signature,signature,"[""signature"", ""webhook"", ""pool""]","[""43c757-06"", ""43c757-05""]","[""43c757-05"", ""43c757-06""]",True,0.941
+txn-43c75783b05f,Without verification,standard,signature,signature,"[""signature"", ""webhook"", ""pool""]","[""43c757-06""]","[""43c757-06""]",True,0.912
+txn-b99d58c913cb,Conventional RAG,noisy,signature,gateway,"[""gateway"", ""signature"", ""webhook""]","[""b99d58-09"", ""b99d58-05"", ""b99d58-01""]",[],False,1.212
+txn-b99d58c913cb,PInTrace,noisy,signature,signature,"[""signature"", ""webhook"", ""database""]","[""b99d58-12"", ""b99d58-11""]","[""b99d58-11"", ""b99d58-12""]",True,1.078
+txn-b99d58c913cb,Without verification,noisy,signature,signature,"[""signature"", ""webhook"", ""auth""]","[""b99d58-12""]","[""b99d58-12""]",True,1.075
+txn-b99d58c913cb,Direct diagnosis,noisy,signature,gateway,"[""gateway"", ""signature"", ""auth""]","[""b99d58-09"", ""b99d58-05"", ""b99d58-01""]",[],False,0.386
+txn-5ee1ac59d6dd,PInTrace,incomplete,signature,,"[""webhook"", ""signature"", ""database""]",[],[],False,0.925
+txn-5ee1ac59d6dd,Without verification,incomplete,signature,webhook,"[""webhook"", ""signature"", ""database""]",[],[],False,0.845
+txn-5ee1ac59d6dd,Direct diagnosis,incomplete,signature,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.177
+txn-5ee1ac59d6dd,Conventional RAG,incomplete,signature,webhook,"[""webhook"", ""signature"", ""database""]",[],[],False,1.355
+txn-7eb79f5ddbf2,Without verification,transient,signature,timeout,"[""timeout"", ""signature"", ""webhook""]","[""7eb79f-03""]",[],False,1.128
+txn-7eb79f5ddbf2,Direct diagnosis,transient,signature,signature,"[""signature"", ""timeout"", ""auth""]","[""7eb79f-08""]","[""7eb79f-08""]",True,0.256
+txn-7eb79f5ddbf2,Conventional RAG,transient,signature,timeout,"[""timeout"", ""signature"", ""webhook""]","[""7eb79f-03""]",[],False,1.071
+txn-7eb79f5ddbf2,PInTrace,transient,signature,signature,"[""signature"", ""webhook"", ""database""]","[""7eb79f-08"", ""7eb79f-07""]","[""7eb79f-07"", ""7eb79f-08""]",True,1.133
+txn-5f02cbbdc47d,Direct diagnosis,standard,signature,signature,"[""signature"", ""auth"", ""database""]","[""5f02cb-06""]","[""5f02cb-06""]",True,0.212
+txn-5f02cbbdc47d,Conventional RAG,standard,signature,signature,"[""signature"", ""webhook"", ""database""]","[""5f02cb-06""]","[""5f02cb-06""]",True,0.888
+txn-5f02cbbdc47d,PInTrace,standard,signature,signature,"[""signature"", ""webhook"", ""pool""]","[""5f02cb-06"", ""5f02cb-05""]","[""5f02cb-05"", ""5f02cb-06""]",True,0.935
+txn-5f02cbbdc47d,Without verification,standard,signature,signature,"[""signature"", ""webhook"", ""pool""]","[""5f02cb-06""]","[""5f02cb-06""]",True,0.91
+txn-31081e644773,Conventional RAG,noisy,signature,gateway,"[""gateway"", ""signature"", ""webhook""]","[""31081e-09"", ""31081e-05"", ""31081e-01""]",[],False,1.191
+txn-31081e644773,PInTrace,noisy,signature,signature,"[""signature"", ""webhook"", ""database""]","[""31081e-12"", ""31081e-11""]","[""31081e-11"", ""31081e-12""]",True,1.088
+txn-31081e644773,Without verification,noisy,signature,signature,"[""signature"", ""webhook"", ""auth""]","[""31081e-12""]","[""31081e-12""]",True,1.06
+txn-31081e644773,Direct diagnosis,noisy,signature,gateway,"[""gateway"", ""signature"", ""auth""]","[""31081e-09"", ""31081e-05"", ""31081e-01""]",[],False,0.346
+txn-9dccdd29c0f4,PInTrace,incomplete,signature,,"[""webhook"", ""signature"", ""database""]",[],[],False,0.849
+txn-9dccdd29c0f4,Without verification,incomplete,signature,webhook,"[""webhook"", ""signature"", ""database""]",[],[],False,0.813
+txn-9dccdd29c0f4,Direct diagnosis,incomplete,signature,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.18
+txn-9dccdd29c0f4,Conventional RAG,incomplete,signature,webhook,"[""webhook"", ""signature"", ""database""]",[],[],False,0.798
+txn-88a4b02b0cd8,Without verification,transient,signature,timeout,"[""timeout"", ""signature"", ""webhook""]","[""88a4b0-03""]",[],False,1.079
+txn-88a4b02b0cd8,Direct diagnosis,transient,signature,signature,"[""signature"", ""timeout"", ""auth""]","[""88a4b0-08""]","[""88a4b0-08""]",True,0.26
+txn-88a4b02b0cd8,Conventional RAG,transient,signature,timeout,"[""timeout"", ""signature"", ""webhook""]","[""88a4b0-03""]",[],False,1.223
+txn-88a4b02b0cd8,PInTrace,transient,signature,signature,"[""signature"", ""webhook"", ""database""]","[""88a4b0-08"", ""88a4b0-07""]","[""88a4b0-07"", ""88a4b0-08""]",True,1.644
+txn-070655d9e4b8,Direct diagnosis,standard,database,database,"[""database"", ""auth"", ""gateway""]","[""070655-07""]","[""070655-07""]",True,0.317
+txn-070655d9e4b8,Conventional RAG,standard,database,database,"[""database"", ""pool"", ""auth""]","[""070655-07""]","[""070655-07""]",True,1.027
+txn-070655d9e4b8,PInTrace,standard,database,database,"[""database"", ""pool"", ""auth""]","[""070655-07"", ""070655-06""]","[""070655-06"", ""070655-07""]",True,1.034
+txn-070655d9e4b8,Without verification,standard,database,database,"[""database"", ""pool"", ""auth""]","[""070655-07""]","[""070655-07""]",True,0.982
+txn-e530fa5dcfb4,Conventional RAG,noisy,database,gateway,"[""gateway"", ""database"", ""pool""]","[""e530fa-09"", ""e530fa-05"", ""e530fa-01""]",[],False,1.271
+txn-e530fa5dcfb4,PInTrace,noisy,database,database,"[""database"", ""pool"", ""auth""]","[""e530fa-13"", ""e530fa-12""]","[""e530fa-12"", ""e530fa-13""]",True,1.118
+txn-e530fa5dcfb4,Without verification,noisy,database,database,"[""database"", ""pool"", ""auth""]","[""e530fa-13""]","[""e530fa-13""]",True,1.075
+txn-e530fa5dcfb4,Direct diagnosis,noisy,database,gateway,"[""gateway"", ""database"", ""auth""]","[""e530fa-09"", ""e530fa-05"", ""e530fa-01""]",[],False,0.368
+txn-c065f2396945,PInTrace,incomplete,database,,"[""database"", ""pool"", ""auth""]",[],[],False,0.861
+txn-c065f2396945,Without verification,incomplete,database,database,"[""database"", ""pool"", ""auth""]",[],[],True,0.826
+txn-c065f2396945,Direct diagnosis,incomplete,database,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.198
+txn-c065f2396945,Conventional RAG,incomplete,database,database,"[""database"", ""pool"", ""auth""]",[],[],True,0.799
+txn-498d2035bce5,Without verification,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""498d20-09""]","[""498d20-09""]",True,1.091
+txn-498d2035bce5,Direct diagnosis,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""498d20-09""]","[""498d20-09""]",True,0.278
+txn-498d2035bce5,Conventional RAG,transient,database,database,"[""database"", ""timeout"", ""rate""]","[""498d20-09""]","[""498d20-09""]",True,1.053
+txn-498d2035bce5,PInTrace,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""498d20-09"", ""498d20-08""]","[""498d20-08"", ""498d20-09""]",True,1.104
+txn-0f6ded54c5d8,Direct diagnosis,standard,database,database,"[""database"", ""auth"", ""gateway""]","[""0f6ded-07""]","[""0f6ded-07""]",True,0.229
+txn-0f6ded54c5d8,Conventional RAG,standard,database,database,"[""database"", ""pool"", ""auth""]","[""0f6ded-07""]","[""0f6ded-07""]",True,0.911
+txn-0f6ded54c5d8,PInTrace,standard,database,database,"[""database"", ""pool"", ""auth""]","[""0f6ded-07"", ""0f6ded-06""]","[""0f6ded-06"", ""0f6ded-07""]",True,0.947
+txn-0f6ded54c5d8,Without verification,standard,database,database,"[""database"", ""pool"", ""auth""]","[""0f6ded-07""]","[""0f6ded-07""]",True,0.925
+txn-568875502818,Conventional RAG,noisy,database,gateway,"[""gateway"", ""database"", ""pool""]","[""568875-09"", ""568875-05"", ""568875-01""]",[],False,1.213
+txn-568875502818,PInTrace,noisy,database,database,"[""database"", ""pool"", ""auth""]","[""568875-13"", ""568875-12""]","[""568875-12"", ""568875-13""]",True,1.122
+txn-568875502818,Without verification,noisy,database,database,"[""database"", ""pool"", ""auth""]","[""568875-13""]","[""568875-13""]",True,1.067
+txn-568875502818,Direct diagnosis,noisy,database,gateway,"[""gateway"", ""database"", ""auth""]","[""568875-09"", ""568875-05"", ""568875-01""]",[],False,0.373
+txn-6a7bd636b6ce,PInTrace,incomplete,database,,"[""database"", ""pool"", ""auth""]",[],[],False,0.902
+txn-6a7bd636b6ce,Without verification,incomplete,database,database,"[""database"", ""pool"", ""auth""]",[],[],True,0.823
+txn-6a7bd636b6ce,Direct diagnosis,incomplete,database,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.195
+txn-6a7bd636b6ce,Conventional RAG,incomplete,database,database,"[""database"", ""pool"", ""auth""]",[],[],True,0.798
+txn-9532456606fe,Without verification,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""953245-09""]","[""953245-09""]",True,1.087
+txn-9532456606fe,Direct diagnosis,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""953245-09""]","[""953245-09""]",True,0.282
+txn-9532456606fe,Conventional RAG,transient,database,database,"[""database"", ""timeout"", ""rate""]","[""953245-09""]","[""953245-09""]",True,1.033
+txn-9532456606fe,PInTrace,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""953245-09"", ""953245-08""]","[""953245-08"", ""953245-09""]",True,1.108
+txn-66de6336e3b2,Direct diagnosis,standard,database,database,"[""database"", ""auth"", ""gateway""]","[""66de63-07""]","[""66de63-07""]",True,0.229
+txn-66de6336e3b2,Conventional RAG,standard,database,database,"[""database"", ""pool"", ""auth""]","[""66de63-07""]","[""66de63-07""]",True,0.895
+txn-66de6336e3b2,PInTrace,standard,database,database,"[""database"", ""pool"", ""auth""]","[""66de63-07"", ""66de63-06""]","[""66de63-06"", ""66de63-07""]",True,0.959
+txn-66de6336e3b2,Without verification,standard,database,database,"[""database"", ""pool"", ""auth""]","[""66de63-07""]","[""66de63-07""]",True,1.084
+txn-a8ff71dd7a2e,Conventional RAG,noisy,database,gateway,"[""gateway"", ""database"", ""pool""]","[""a8ff71-09"", ""a8ff71-05"", ""a8ff71-01""]",[],False,1.287
+txn-a8ff71dd7a2e,PInTrace,noisy,database,database,"[""database"", ""pool"", ""auth""]","[""a8ff71-13"", ""a8ff71-12""]","[""a8ff71-12"", ""a8ff71-13""]",True,1.161
+txn-a8ff71dd7a2e,Without verification,noisy,database,database,"[""database"", ""pool"", ""auth""]","[""a8ff71-13""]","[""a8ff71-13""]",True,1.097
+txn-a8ff71dd7a2e,Direct diagnosis,noisy,database,gateway,"[""gateway"", ""database"", ""auth""]","[""a8ff71-09"", ""a8ff71-05"", ""a8ff71-01""]",[],False,0.373
+txn-9f34c6e4c428,PInTrace,incomplete,database,,"[""database"", ""pool"", ""auth""]",[],[],False,0.888
+txn-9f34c6e4c428,Without verification,incomplete,database,database,"[""database"", ""pool"", ""auth""]",[],[],True,0.858
+txn-9f34c6e4c428,Direct diagnosis,incomplete,database,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.209
+txn-9f34c6e4c428,Conventional RAG,incomplete,database,database,"[""database"", ""pool"", ""auth""]",[],[],True,0.876
+txn-883c89c70845,Without verification,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""883c89-09""]","[""883c89-09""]",True,1.144
+txn-883c89c70845,Direct diagnosis,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""883c89-09""]","[""883c89-09""]",True,0.28
+txn-883c89c70845,Conventional RAG,transient,database,database,"[""database"", ""timeout"", ""rate""]","[""883c89-09""]","[""883c89-09""]",True,1.202
+txn-883c89c70845,PInTrace,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""883c89-09"", ""883c89-08""]","[""883c89-08"", ""883c89-09""]",True,1.246
+txn-80405ff32385,Direct diagnosis,standard,database,database,"[""database"", ""auth"", ""gateway""]","[""80405f-07""]","[""80405f-07""]",True,0.234
+txn-80405ff32385,Conventional RAG,standard,database,database,"[""database"", ""pool"", ""auth""]","[""80405f-07""]","[""80405f-07""]",True,0.893
+txn-80405ff32385,PInTrace,standard,database,database,"[""database"", ""pool"", ""auth""]","[""80405f-07"", ""80405f-06""]","[""80405f-06"", ""80405f-07""]",True,0.963
+txn-80405ff32385,Without verification,standard,database,database,"[""database"", ""pool"", ""auth""]","[""80405f-07""]","[""80405f-07""]",True,0.919
+txn-530c0e280585,Conventional RAG,noisy,database,gateway,"[""gateway"", ""database"", ""pool""]","[""530c0e-09"", ""530c0e-05"", ""530c0e-01""]",[],False,1.207
+txn-530c0e280585,PInTrace,noisy,database,database,"[""database"", ""pool"", ""auth""]","[""530c0e-13"", ""530c0e-12""]","[""530c0e-12"", ""530c0e-13""]",True,1.09
+txn-530c0e280585,Without verification,noisy,database,database,"[""database"", ""pool"", ""auth""]","[""530c0e-13""]","[""530c0e-13""]",True,1.056
+txn-530c0e280585,Direct diagnosis,noisy,database,gateway,"[""gateway"", ""database"", ""auth""]","[""530c0e-09"", ""530c0e-05"", ""530c0e-01""]",[],False,0.361
+txn-4f727d254db8,PInTrace,incomplete,database,,"[""database"", ""pool"", ""auth""]",[],[],False,0.858
+txn-4f727d254db8,Without verification,incomplete,database,database,"[""database"", ""pool"", ""auth""]",[],[],True,0.855
+txn-4f727d254db8,Direct diagnosis,incomplete,database,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.195
+txn-4f727d254db8,Conventional RAG,incomplete,database,database,"[""database"", ""pool"", ""auth""]",[],[],True,0.788
+txn-694a512b1c52,Without verification,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""694a51-09""]","[""694a51-09""]",True,1.083
+txn-694a512b1c52,Direct diagnosis,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""694a51-09""]","[""694a51-09""]",True,0.28
+txn-694a512b1c52,Conventional RAG,transient,database,database,"[""database"", ""timeout"", ""rate""]","[""694a51-09""]","[""694a51-09""]",True,1.045
+txn-694a512b1c52,PInTrace,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""694a51-09"", ""694a51-08""]","[""694a51-08"", ""694a51-09""]",True,1.124
+txn-dc55a756203f,Direct diagnosis,standard,database,database,"[""database"", ""auth"", ""gateway""]","[""dc55a7-07""]","[""dc55a7-07""]",True,0.234
+txn-dc55a756203f,Conventional RAG,standard,database,database,"[""database"", ""pool"", ""auth""]","[""dc55a7-07""]","[""dc55a7-07""]",True,0.916
+txn-dc55a756203f,PInTrace,standard,database,database,"[""database"", ""pool"", ""auth""]","[""dc55a7-07"", ""dc55a7-06""]","[""dc55a7-06"", ""dc55a7-07""]",True,0.944
+txn-dc55a756203f,Without verification,standard,database,database,"[""database"", ""pool"", ""auth""]","[""dc55a7-07""]","[""dc55a7-07""]",True,0.904
+txn-cdd20a20cc9d,Conventional RAG,noisy,database,gateway,"[""gateway"", ""database"", ""pool""]","[""cdd20a-09"", ""cdd20a-05"", ""cdd20a-01""]",[],False,1.194
+txn-cdd20a20cc9d,PInTrace,noisy,database,database,"[""database"", ""pool"", ""auth""]","[""cdd20a-13"", ""cdd20a-12""]","[""cdd20a-12"", ""cdd20a-13""]",True,1.099
+txn-cdd20a20cc9d,Without verification,noisy,database,database,"[""database"", ""pool"", ""auth""]","[""cdd20a-13""]","[""cdd20a-13""]",True,1.051
+txn-cdd20a20cc9d,Direct diagnosis,noisy,database,gateway,"[""gateway"", ""database"", ""auth""]","[""cdd20a-09"", ""cdd20a-05"", ""cdd20a-01""]",[],False,0.368
+txn-124e35ee8983,PInTrace,incomplete,database,,"[""database"", ""pool"", ""auth""]",[],[],False,0.988
+txn-124e35ee8983,Without verification,incomplete,database,database,"[""database"", ""pool"", ""auth""]",[],[],True,0.837
+txn-124e35ee8983,Direct diagnosis,incomplete,database,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.204
+txn-124e35ee8983,Conventional RAG,incomplete,database,database,"[""database"", ""pool"", ""auth""]",[],[],True,0.806
+txn-fc906ef21901,Without verification,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""fc906e-09""]","[""fc906e-09""]",True,1.097
+txn-fc906ef21901,Direct diagnosis,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""fc906e-09""]","[""fc906e-09""]",True,0.282
+txn-fc906ef21901,Conventional RAG,transient,database,database,"[""database"", ""timeout"", ""rate""]","[""fc906e-09""]","[""fc906e-09""]",True,1.044
+txn-fc906ef21901,PInTrace,transient,database,database,"[""database"", ""timeout"", ""auth""]","[""fc906e-09"", ""fc906e-08""]","[""fc906e-08"", ""fc906e-09""]",True,1.104
+txn-c175502da0cf,Direct diagnosis,standard,pool,pool,"[""pool"", ""auth"", ""database""]","[""c17550-07""]","[""c17550-07""]",True,0.235
+txn-c175502da0cf,Conventional RAG,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""c17550-07""]","[""c17550-07""]",True,0.907
+txn-c175502da0cf,PInTrace,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""c17550-07"", ""c17550-06""]","[""c17550-06"", ""c17550-07""]",True,0.971
+txn-c175502da0cf,Without verification,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""c17550-07""]","[""c17550-07""]",True,0.933
+txn-e319bdfb65ce,Conventional RAG,noisy,pool,gateway,"[""gateway"", ""pool"", ""database""]","[""e319bd-09"", ""e319bd-05"", ""e319bd-01""]",[],False,1.211
+txn-e319bdfb65ce,PInTrace,noisy,pool,pool,"[""pool"", ""database"", ""auth""]","[""e319bd-13"", ""e319bd-12""]","[""e319bd-12"", ""e319bd-13""]",True,1.129
+txn-e319bdfb65ce,Without verification,noisy,pool,pool,"[""pool"", ""database"", ""auth""]","[""e319bd-13""]","[""e319bd-13""]",True,1.063
+txn-e319bdfb65ce,Direct diagnosis,noisy,pool,gateway,"[""gateway"", ""pool"", ""auth""]","[""e319bd-09"", ""e319bd-05"", ""e319bd-01""]",[],False,0.365
+txn-c6109f34360a,PInTrace,incomplete,pool,,"[""database"", ""pool"", ""auth""]",[],[],False,0.867
+txn-c6109f34360a,Without verification,incomplete,pool,database,"[""database"", ""pool"", ""auth""]",[],[],False,0.823
+txn-c6109f34360a,Direct diagnosis,incomplete,pool,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.198
+txn-c6109f34360a,Conventional RAG,incomplete,pool,database,"[""database"", ""pool"", ""auth""]",[],[],False,0.804
+txn-6469cf2f4e88,Without verification,transient,pool,timeout,"[""timeout"", ""pool"", ""database""]","[""6469cf-03""]",[],False,1.1
+txn-6469cf2f4e88,Direct diagnosis,transient,pool,pool,"[""pool"", ""timeout"", ""auth""]","[""6469cf-09""]","[""6469cf-09""]",True,0.293
+txn-6469cf2f4e88,Conventional RAG,transient,pool,pool,"[""pool"", ""timeout"", ""database""]","[""6469cf-09""]","[""6469cf-09""]",True,1.056
+txn-6469cf2f4e88,PInTrace,transient,pool,pool,"[""pool"", ""database"", ""timeout""]","[""6469cf-09"", ""6469cf-08""]","[""6469cf-08"", ""6469cf-09""]",True,1.12
+txn-11def74fb43d,Direct diagnosis,standard,pool,pool,"[""pool"", ""auth"", ""database""]","[""11def7-07""]","[""11def7-07""]",True,0.23
+txn-11def74fb43d,Conventional RAG,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""11def7-07""]","[""11def7-07""]",True,0.904
+txn-11def74fb43d,PInTrace,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""11def7-07"", ""11def7-06""]","[""11def7-06"", ""11def7-07""]",True,0.978
+txn-11def74fb43d,Without verification,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""11def7-07""]","[""11def7-07""]",True,0.914
+txn-059a329b6da6,Conventional RAG,noisy,pool,gateway,"[""gateway"", ""pool"", ""database""]","[""059a32-09"", ""059a32-05"", ""059a32-01""]",[],False,1.212
+txn-059a329b6da6,PInTrace,noisy,pool,pool,"[""pool"", ""database"", ""auth""]","[""059a32-13"", ""059a32-12""]","[""059a32-12"", ""059a32-13""]",True,1.118
+txn-059a329b6da6,Without verification,noisy,pool,pool,"[""pool"", ""database"", ""auth""]","[""059a32-13""]","[""059a32-13""]",True,1.064
+txn-059a329b6da6,Direct diagnosis,noisy,pool,gateway,"[""gateway"", ""pool"", ""auth""]","[""059a32-09"", ""059a32-05"", ""059a32-01""]",[],False,0.368
+txn-e463c15ff6c2,PInTrace,incomplete,pool,,"[""database"", ""pool"", ""auth""]",[],[],False,0.867
+txn-e463c15ff6c2,Without verification,incomplete,pool,database,"[""database"", ""pool"", ""auth""]",[],[],False,0.816
+txn-e463c15ff6c2,Direct diagnosis,incomplete,pool,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.195
+txn-e463c15ff6c2,Conventional RAG,incomplete,pool,database,"[""database"", ""pool"", ""auth""]",[],[],False,0.799
+txn-06be0a3585dd,Without verification,transient,pool,timeout,"[""timeout"", ""pool"", ""database""]","[""06be0a-03""]",[],False,1.106
+txn-06be0a3585dd,Direct diagnosis,transient,pool,pool,"[""pool"", ""timeout"", ""auth""]","[""06be0a-09""]","[""06be0a-09""]",True,0.289
+txn-06be0a3585dd,Conventional RAG,transient,pool,pool,"[""pool"", ""timeout"", ""database""]","[""06be0a-09""]","[""06be0a-09""]",True,1.24
+txn-06be0a3585dd,PInTrace,transient,pool,pool,"[""pool"", ""database"", ""timeout""]","[""06be0a-09"", ""06be0a-08""]","[""06be0a-08"", ""06be0a-09""]",True,1.132
+txn-2decd8cded08,Direct diagnosis,standard,pool,pool,"[""pool"", ""auth"", ""database""]","[""2decd8-07""]","[""2decd8-07""]",True,0.234
+txn-2decd8cded08,Conventional RAG,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""2decd8-07""]","[""2decd8-07""]",True,0.906
+txn-2decd8cded08,PInTrace,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""2decd8-07"", ""2decd8-06""]","[""2decd8-06"", ""2decd8-07""]",True,0.977
+txn-2decd8cded08,Without verification,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""2decd8-07""]","[""2decd8-07""]",True,0.926
+txn-a7aa7bcb2de3,Conventional RAG,noisy,pool,gateway,"[""gateway"", ""pool"", ""database""]","[""a7aa7b-09"", ""a7aa7b-05"", ""a7aa7b-01""]",[],False,1.286
+txn-a7aa7bcb2de3,PInTrace,noisy,pool,pool,"[""pool"", ""database"", ""auth""]","[""a7aa7b-13"", ""a7aa7b-12""]","[""a7aa7b-12"", ""a7aa7b-13""]",True,1.124
+txn-a7aa7bcb2de3,Without verification,noisy,pool,pool,"[""pool"", ""database"", ""auth""]","[""a7aa7b-13""]","[""a7aa7b-13""]",True,1.075
+txn-a7aa7bcb2de3,Direct diagnosis,noisy,pool,gateway,"[""gateway"", ""pool"", ""auth""]","[""a7aa7b-09"", ""a7aa7b-05"", ""a7aa7b-01""]",[],False,0.37
+txn-7a12fa9627d8,PInTrace,incomplete,pool,,"[""database"", ""pool"", ""auth""]",[],[],False,0.877
+txn-7a12fa9627d8,Without verification,incomplete,pool,database,"[""database"", ""pool"", ""auth""]",[],[],False,0.818
+txn-7a12fa9627d8,Direct diagnosis,incomplete,pool,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.197
+txn-7a12fa9627d8,Conventional RAG,incomplete,pool,database,"[""database"", ""pool"", ""auth""]",[],[],False,0.804
+txn-aa68312ad555,Without verification,transient,pool,timeout,"[""timeout"", ""pool"", ""database""]","[""aa6831-03""]",[],False,1.091
+txn-aa68312ad555,Direct diagnosis,transient,pool,pool,"[""pool"", ""timeout"", ""auth""]","[""aa6831-09""]","[""aa6831-09""]",True,0.282
+txn-aa68312ad555,Conventional RAG,transient,pool,pool,"[""pool"", ""timeout"", ""database""]","[""aa6831-09""]","[""aa6831-09""]",True,1.06
+txn-aa68312ad555,PInTrace,transient,pool,pool,"[""pool"", ""database"", ""timeout""]","[""aa6831-09"", ""aa6831-08""]","[""aa6831-08"", ""aa6831-09""]",True,1.102
+txn-757924fcf17a,Direct diagnosis,standard,pool,pool,"[""pool"", ""auth"", ""database""]","[""757924-07""]","[""757924-07""]",True,0.272
+txn-757924fcf17a,Conventional RAG,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""757924-07""]","[""757924-07""]",True,0.917
+txn-757924fcf17a,PInTrace,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""757924-07"", ""757924-06""]","[""757924-06"", ""757924-07""]",True,0.958
+txn-757924fcf17a,Without verification,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""757924-07""]","[""757924-07""]",True,0.926
+txn-d0d2c2780733,Conventional RAG,noisy,pool,gateway,"[""gateway"", ""pool"", ""database""]","[""d0d2c2-09"", ""d0d2c2-05"", ""d0d2c2-01""]",[],False,1.234
+txn-d0d2c2780733,PInTrace,noisy,pool,pool,"[""pool"", ""database"", ""auth""]","[""d0d2c2-13"", ""d0d2c2-12""]","[""d0d2c2-12"", ""d0d2c2-13""]",True,1.115
+txn-d0d2c2780733,Without verification,noisy,pool,pool,"[""pool"", ""database"", ""auth""]","[""d0d2c2-13""]","[""d0d2c2-13""]",True,1.07
+txn-d0d2c2780733,Direct diagnosis,noisy,pool,gateway,"[""gateway"", ""pool"", ""auth""]","[""d0d2c2-09"", ""d0d2c2-05"", ""d0d2c2-01""]",[],False,0.364
+txn-11e05f78b7e7,PInTrace,incomplete,pool,,"[""database"", ""pool"", ""auth""]",[],[],False,0.851
+txn-11e05f78b7e7,Without verification,incomplete,pool,database,"[""database"", ""pool"", ""auth""]",[],[],False,0.824
+txn-11e05f78b7e7,Direct diagnosis,incomplete,pool,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.194
+txn-11e05f78b7e7,Conventional RAG,incomplete,pool,database,"[""database"", ""pool"", ""auth""]",[],[],False,0.796
+txn-16d3e6c3abcc,Without verification,transient,pool,timeout,"[""timeout"", ""pool"", ""database""]","[""16d3e6-03""]",[],False,1.091
+txn-16d3e6c3abcc,Direct diagnosis,transient,pool,pool,"[""pool"", ""timeout"", ""auth""]","[""16d3e6-09""]","[""16d3e6-09""]",True,0.283
+txn-16d3e6c3abcc,Conventional RAG,transient,pool,pool,"[""pool"", ""timeout"", ""database""]","[""16d3e6-09""]","[""16d3e6-09""]",True,1.036
+txn-16d3e6c3abcc,PInTrace,transient,pool,pool,"[""pool"", ""database"", ""timeout""]","[""16d3e6-09"", ""16d3e6-08""]","[""16d3e6-08"", ""16d3e6-09""]",True,1.125
+txn-4b24e8275436,Direct diagnosis,standard,pool,pool,"[""pool"", ""auth"", ""database""]","[""4b24e8-07""]","[""4b24e8-07""]",True,0.236
+txn-4b24e8275436,Conventional RAG,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""4b24e8-07""]","[""4b24e8-07""]",True,0.917
+txn-4b24e8275436,PInTrace,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""4b24e8-07"", ""4b24e8-06""]","[""4b24e8-06"", ""4b24e8-07""]",True,0.954
+txn-4b24e8275436,Without verification,standard,pool,pool,"[""pool"", ""database"", ""auth""]","[""4b24e8-07""]","[""4b24e8-07""]",True,0.928
+txn-5aeb6912c6e3,Conventional RAG,noisy,pool,gateway,"[""gateway"", ""pool"", ""database""]","[""5aeb69-09"", ""5aeb69-05"", ""5aeb69-01""]",[],False,1.224
+txn-5aeb6912c6e3,PInTrace,noisy,pool,pool,"[""pool"", ""database"", ""auth""]","[""5aeb69-13"", ""5aeb69-12""]","[""5aeb69-12"", ""5aeb69-13""]",True,1.123
+txn-5aeb6912c6e3,Without verification,noisy,pool,pool,"[""pool"", ""database"", ""auth""]","[""5aeb69-13""]","[""5aeb69-13""]",True,1.057
+txn-5aeb6912c6e3,Direct diagnosis,noisy,pool,gateway,"[""gateway"", ""pool"", ""auth""]","[""5aeb69-09"", ""5aeb69-05"", ""5aeb69-01""]",[],False,0.363
+txn-728c4f40fc12,PInTrace,incomplete,pool,,"[""database"", ""pool"", ""auth""]",[],[],False,0.866
+txn-728c4f40fc12,Without verification,incomplete,pool,database,"[""database"", ""pool"", ""auth""]",[],[],False,0.823
+txn-728c4f40fc12,Direct diagnosis,incomplete,pool,auth,"[""auth"", ""database"", ""gateway""]",[],[],False,0.199
+txn-728c4f40fc12,Conventional RAG,incomplete,pool,database,"[""database"", ""pool"", ""auth""]",[],[],False,0.804
+txn-4e760514ecdc,Without verification,transient,pool,timeout,"[""timeout"", ""database"", ""pool""]","[""4e7605-03""]",[],False,1.094
+txn-4e760514ecdc,Direct diagnosis,transient,pool,timeout,"[""timeout"", ""pool"", ""auth""]","[""4e7605-03""]",[],False,0.293
+txn-4e760514ecdc,Conventional RAG,transient,pool,timeout,"[""timeout"", ""database"", ""pool""]","[""4e7605-03""]",[],False,1.064
+txn-4e760514ecdc,PInTrace,transient,pool,pool,"[""pool"", ""database"", ""timeout""]","[""4e7605-09"", ""4e7605-08""]","[""4e7605-08"", ""4e7605-09""]",True,1.117

@@ -1,0 +1,41 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: pintrace
+      POSTGRES_USER: pintrace
+      POSTGRES_PASSWORD: pintrace_local
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pintrace -d pintrace"]
+      interval: 3s
+      timeout: 5s
+      retries: 15
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        WITH_SENTENCE_TRANSFORMERS: ${WITH_SENTENCE_TRANSFORMERS:-0}
+    environment:
+      DATABASE_URL: postgresql+psycopg://pintrace:pintrace_local@db:5432/pintrace
+      PINTRACE_MODE: ${PINTRACE_MODE:-offline}
+      PINTRACE_EMBEDDING: ${PINTRACE_EMBEDDING:-concept}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./research/results:/app/research/results
+  web:
+    build: .
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  pg:
