@@ -1,10 +1,42 @@
 # PInTrace
 
-PInTrace investigates synthetic payment failures across checkout, payment API, gateway, issuer, webhook and order persistence. It reconstructs traces, proposes competing hypotheses and issues a probable RCA only when the trace supports it. The workspace includes Operations Overview, Simulation Lab, Investigations and Research Lab.
+**Payment incident investigation with evidence-backed root cause analysis.**
 
-## Run on Windows
+A payment can succeed at the gateway while the merchant order stays pending. PInTrace lets you simulate that failure, reconstruct the transaction across services, and inspect the events that support the diagnosis.
 
-From the PInTrace project root, install Node.js 22+ and Python 3.12, then run:
+[Open PInTrace](https://p-in-trace.vercel.app/) · [Try the demo](#try-the-demo) · [Run locally](#run-locally) · [Research results](#research-results) · [Architecture](#architecture)
+
+[![Animated trace showing a payment capture and webhook delivery followed by a database rollback and verified root cause](docs/payment-incident-replay.svg)](https://p-in-trace.vercel.app/workspace/simulate)
+
+Select the trace to open the live Simulation Lab.
+
+## Try the demo
+
+| Step | What to do | What to look for |
+| --- | --- | --- |
+| 1 | In **Simulation Lab**, select **Order database write failed** and **Transient** telemetry. Run the simulation. | A detected incident and a transaction flow from checkout to order persistence. |
+| 2 | Open the incident and run the investigation. | A probable root cause, an event timeline, and ranked alternatives. |
+| 3 | Select an evidence reference and expand the gateway-timeout hypothesis. | The original order-write event and the successful upstream continuation that contradicts a persistent gateway failure. |
+| 4 | Repeat with **Incomplete** telemetry. | An abstained RCA because the decisive event is missing. |
+| 5 | Open **Research Lab**. | Approach comparisons, case-level predictions, and CSV and JSON exports. |
+
+<details>
+<summary>Explore the workspace and screenshots</summary>
+
+| Page | What it shows |
+| --- | --- |
+| [Investigation report](docs/screenshots/investigation-desktop.png) | Ranked hypotheses, evidence links, and the verified root cause |
+| [Operations overview](docs/screenshots/overview-desktop.png) | Incident trends, fault categories, and searchable investigations |
+| [Simulation Lab](docs/screenshots/simulation-desktop.png) | 12 fault scenarios, a success path, and four telemetry profiles |
+| [Evidence inspector](docs/screenshots/evidence-desktop.png) | The event or knowledge reference behind a hypothesis |
+| [Research Lab](docs/screenshots/research-desktop.png) | Accuracy, evidence coverage, latency, and prediction details |
+| [Mobile investigation](docs/screenshots/investigation-mobile.png) | The investigation report on a narrow viewport |
+
+</details>
+
+## Run locally
+
+Requires Python 3.12 and Node.js 22 or later. From the repository root, open PowerShell and install dependencies.
 
 ```powershell
 python -m venv .venv
@@ -12,61 +44,71 @@ python -m venv .venv
 npm.cmd ci
 ```
 
-Start the API in one PowerShell window:
+Start FastAPI in one terminal and Next.js in a second terminal, both from the repository root.
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 ```
 
-Start the web app in a second PowerShell window from the same directory:
-
 ```powershell
 npm.cmd run dev
 ```
 
-Open [PInTrace](http://127.0.0.1:3000). The API reference is at [FastAPI docs](http://127.0.0.1:8000/docs). On macOS/Linux use `python3`, `.venv/bin/python` and `npm` in place of the Windows commands. On the development machine, Python is available at `C:\Program Files\Python312\python.exe`.
+[Local app](http://127.0.0.1:3000) · [Local API reference](http://127.0.0.1:8000/docs)
 
-After dependency installation, the default profile requires no internet, model assets or credentials. It uses SQLite, local concept vectors and a deterministic candidate model. Demo incidents are seeded on the first startup, including a verified order write failure and an abstained investigation. The dashboard computes all counts from persisted records.
+The default profile uses SQLite, local concept vectors, and deterministic candidate generation. It needs no credentials. For the PostgreSQL and pgvector profile, run `docker compose up --build` from the repository root.
 
-## Docker
+<details>
+<summary>Optional models and hosted configuration</summary>
 
-```powershell
-docker compose up --build
+- For MiniLM, install `backend/requirements-model.txt` and set `PINTRACE_EMBEDDING=sentence`. The first run requires the model files.
+- For Groq, copy `.env.example` to `.env`, set `PINTRACE_MODE=groq`, `GROQ_API_KEY`, and `GROQ_MODEL`, then add `--env-file .env` to the Uvicorn command.
+- For Render, use the repository root as the build context and `./backend/Dockerfile` as the Dockerfile path. Set `DATABASE_URL` to the PostgreSQL connection string with the `postgresql+psycopg://` prefix.
+- For the hosted demo, Render Free may take about a minute to wake after inactivity.
+- For Vercel, set `PINTRACE_API_URL` to the FastAPI service origin. The frontend forwards its `/api` requests to that origin.
+
+</details>
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Synthetic payment events"] --> B["Detect incident"]
+    B --> C["Triage and reconstruct trace"]
+    C --> D["Retrieve incident knowledge"]
+    D --> E["Generate competing hypotheses"]
+    E --> F{"Verify against trace"}
+    F -->|"Sufficient evidence"| G["Persist RCA and remediation"]
+    F -->|"Insufficient evidence"| H["Persist abstention"]
 ```
 
-This uses PostgreSQL and pgvector, with the API routed through the web container. The workspace is bound to local port 3000 and PostgreSQL is available only within the Compose network. Run `docker compose down` to stop the stack. Keep the named database volume to preserve incidents.
+The retrieval stage ranks runbooks, historical incidents, and troubleshooting notes. The verifier uses cause-specific events and later outcomes to score each hypothesis. Scores are explained in the UI, and each cited event can be inspected. [Architecture and R.AI provenance](docs/architecture.md)
 
-## Optional Groq and sentence embeddings
+## Research results
 
-Copy `.env.example` to `.env`. Set `PINTRACE_MODE=groq`, `GROQ_API_KEY` and a supported `GROQ_MODEL` with JSON response mode. Launch the local backend with `--env-file .env`. Model errors surface in the investigation workspace. New runs use the configured model, while the seeded demonstrations use the offline profile.
+| Approach | Top-1 accuracy | Top-3 accuracy |
+| --- | ---: | ---: |
+| Direct diagnosis | 58.75% | 81.25% |
+| Conventional RAG | 58.75% | 91.25% |
+| PInTrace without verification | 69.17% | 92.50% |
+| **PInTrace** | **75.00%** | **93.75%** |
 
-For MiniLM, install `backend/requirements-model.txt` and set `PINTRACE_EMBEDDING=sentence`. The first run needs cached model files or access to Hugging Face. For Compose, set `WITH_SENTENCE_TRANSFORMERS=1` before building. Both embedding choices are supported by pgvector. Use one API worker for this demo.
+This paired benchmark uses **240 synthetic incidents** and a shared deterministic offline candidate ranker. PInTrace correctly diagnosed 180 incidents and abstained on 60 incomplete traces. The separate 12-case Gemma pilot tied conventional RAG on Top-1 accuracy and provides only preliminary evidence about model-backed performance.
 
-## Demonstrate
+[Methodology and limitations](docs/research.md) · [CSV](research/results/benchmark.csv) · [JSON](research/results/benchmark.json)
 
-1. Open Simulation Lab. Use **Order database write failed** with **Transient** telemetry and select **Run simulation**.
-2. Open the detected incident and select **Run investigation**. Inspect all four agent stages and the ranked hypotheses. Expand the gateway timeout alternative to see the successful continuation that contradicts it.
-3. Open an evidence ID from the RCA to inspect the original event. Use a runbook or historical result to view retrieved context.
-4. Repeat with **Incomplete** telemetry. The system detects the incident and withholds the diagnosis when the cause-specific error is absent.
-5. In Research Lab, filter the predictions by approach and fault, inspect linked fixture telemetry, and download the CSV or JSON export.
-
-## Verify
+<details>
+<summary>Reproduce results and run checks</summary>
 
 ```powershell
+.\.venv\Scripts\python.exe -m research.benchmark --seed 42 --per-class 20 --mode offline --embedding concept
 .\.venv\Scripts\python.exe -m pip install pytest
 .\.venv\Scripts\python.exe -m pytest -q
 npm.cmd run lint
 npm.cmd run typecheck
 npm.cmd run build
-npm.cmd run start
-npm.cmd run test:e2e
 ```
 
-Run the browser suite with the API and web server already listening and a Chromium browser installed. Set `CHROME_PATH` to override the detected executable. The suite creates synthetic transactions and writes screenshots to `docs/screenshots`. Run the production server after stopping the development server.
+With the API and web server running, use `npm.cmd run test:e2e` for the Chromium workflow. [Verification notes](docs/verification.md)
 
-- [Architecture and R.AI provenance](docs/architecture.md)
-- [Benchmark design and limitations](docs/research.md)
-- [Recorded benchmark JSON](research/results/benchmark.json)
-- [Recorded benchmark CSV](research/results/benchmark.csv)
-
-- [Verification and screenshots](docs/verification.md)
+</details>
