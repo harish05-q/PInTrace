@@ -3,7 +3,15 @@
 **Payment incident investigation with evidence-backed root cause analysis.**
 
 A payment can succeed at the gateway while the merchant order stays pending. PInTrace lets you simulate that failure, reconstruct the transaction across services, and inspect the events that support the diagnosis.
-
+</br>
+</br>
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-Web-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Docker](https://img.shields.io/badge/Docker-Compose_v2-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+</br>
+</br>
 [Open PInTrace](https://p-in-trace.vercel.app/) · [Try the demo](#try-the-demo) · [Run locally](#run-locally) · [Research results](#research-results) · [Architecture](#architecture)
 
 [![Animated trace showing a payment capture and webhook delivery followed by a database rollback and verified root cause](docs/payment-incident-replay.svg)](https://p-in-trace.vercel.app/workspace/simulate)
